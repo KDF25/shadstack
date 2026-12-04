@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org): `patch` — fixes, `minor` — new
 features without breaking changes, `major` — breaking API changes (with a migration note below).
 
+## 0.2.1
+
+- Fix: 0.2.0 was published without `dist`. The build now runs on `prepack` (both `npm pack` and `npm publish`).
+
 ## 0.2.0
 
 - **Breaking:** `ruMessages` moved out of the main entry: `import { ru } from "shadstack/locales"`.

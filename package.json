@@ -1,6 +1,6 @@
 {
 	"name": "shadstack",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "Adaptive, form-ready React UI kit on top of shadcn/ui, Base UI and Tailwind CSS v4. One package for every project.",
 	"license": "MIT",
 	"type": "module",
@@ -96,7 +96,7 @@
 		"docs:index": "node scripts/docs-index.mjs",
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build",
-		"prepublishOnly": "npm run typecheck && npm run build"
+		"prepack": "npm run typecheck && npm run build"
 	},
 	"peerDependencies": {
 		"@dnd-kit/core": "^6.3.0",
