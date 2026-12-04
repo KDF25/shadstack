@@ -1,0 +1,56 @@
+# Publishes shadstack to npm when a version tag is pushed:
+#   npm version patch|minor|major && git push --follow-tags
+#
+# Auth: npm trusted publishing (OIDC) — no NPM_TOKEN secret. One-time setup on npmjs.com:
+# package → Settings → Trusted Publisher → GitHub Actions →
+#   user: KDF25, repository: shadstack, workflow: release.yml
+# Provenance attestations are attached automatically.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # GitHub Release
+  id-token: write # OIDC token for npm
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # No `registry-url` here: it injects NODE_AUTH_TOKEN, which overrides the OIDC exchange
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # Trusted publishing needs npm >= 11.5.1
+      - run: npm install -g npm@latest
+
+      - name: Tag matches package.json version
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION" >&2
+            exit 1
+          fi
+
+      - run: npm ci
+
+      # `prepack` runs typecheck + build; fail if dist is missing anyway
+      - run: npm pack --dry-run
+      - run: test -f dist/index.js && test -f dist/table.js && test -f dist/locales.js
+
+      - run: npm publish --access public
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)" --verify-tag

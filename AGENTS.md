@@ -82,8 +82,13 @@ scripts/docs-index.mjs generator of the component reference
 
 ## Release
 
+Publishing is automated: a pushed `v*` tag runs `.github/workflows/release.yml`, which builds and
+publishes to npm via trusted publishing (OIDC, no token) and creates a GitHub Release.
+
 ```bash
-npm version patch|minor|major   # bumps package.json, creates a git tag
-npm publish                     # runs typecheck + build via prepublishOnly
-git push --follow-tags
+# 1. add the changes to CHANGELOG.md under a new version heading
+npm version patch|minor|major   # bumps package.json, commits, creates tag vX.Y.Z
+git push --follow-tags          # CI publishes
 ```
+
+Never run `npm publish` locally — the workflow checks that the tag matches `package.json`.
