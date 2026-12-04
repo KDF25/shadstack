@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "../styles/shadstack.css";
+
+/* Storybook scans the sources, not dist */
+@source "../src";

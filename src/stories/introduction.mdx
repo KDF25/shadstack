@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# shadstack
+
+Adaptive, form-ready React UI kit on top of **shadcn/ui**, **Base UI** and **Tailwind CSS v4**.
+One package instead of a copy of `components/ui` in every project.
+
+## Principles
+
+- **Adaptive by default.** Every component works from 320px phones to wide desktops.
+  Layout switches are done in CSS, so there is no hydration mismatch with SSR.
+- **Container-aware.** `Card`, `Field`, `PageHeader`, `DataTable`, `Pagination` and forms react to the
+  width of _their container_, not the window: a table in a narrow sidebar becomes cards even on desktop.
+- **Touch-friendly.** On coarse pointers controls grow to ~44px and checkboxes get a larger hit area.
+- **Forms first.** `shadstack/form` binds every control to react-hook-form with label, hint, error and
+  layout in one line.
+- **Data via props.** Components never fetch. Sorting, pagination and loading state come from you.
+- **Framework-agnostic.** Works in Next.js (App Router) and Vite. No router or i18n library inside.
+
+## Install
+
+```bash
+npm i shadstack
+```
+
+```css
+@import "tailwindcss";
+@import "shadstack/styles.css";
+```
+
+```tsx
+import { Button, ConfirmHost, UIProvider } from "shadstack";
+import { Form, FormField, FormSubmit } from "shadstack/form";
+```
+
+Use the viewport toolbar (Mobile / Tablet / Desktop) to see how each component adapts.

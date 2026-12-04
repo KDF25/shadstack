@@ -1,0 +1,133 @@
+import type { ComponentProps, ReactNode } from "react";
+
+import { cn } from "../lib/cn";
+import { Label } from "./label";
+
+export type FieldOrientation = "vertical" | "horizontal" | "responsive";
+
+export type FieldProps = Omit<ComponentProps<"div">, "children"> & {
+	/** Field label */
+	label?: ReactNode;
+	/** Control id — links the label to the control */
+	htmlFor?: string;
+	/** Hint below the control */
+	description?: ReactNode;
+	/** Error text. Replaces the hint when set */
+	error?: ReactNode;
+	/** Asterisk next to the label */
+	required?: boolean;
+	/** Content to the right of the label: character counter, "Forgot password?" link */
+	labelAside?: ReactNode;
+	/**
+	 * Label and control layout:
+	 * - `vertical` — label above the control;
+	 * - `horizontal` — label on the left;
+	 * - `responsive` (default) — above in a narrow container, on the left from `@xl` (36rem) container width.
+	 */
+	orientation?: FieldOrientation;
+	/** Id of the hint/error element — pass it to the control's `aria-describedby` */
+	messageId?: string;
+	/** The control: input, select, your own component */
+	children: ReactNode;
+};
+
+const orientationClassName: Record<FieldOrientation, string> = {
+	vertical: "flex flex-col gap-2",
+	horizontal:
+		"grid grid-cols-[minmax(0,12rem)_minmax(0,1fr)] items-start gap-x-6 gap-y-2",
+	responsive:
+		"flex flex-col gap-2 @xl/field:grid @xl/field:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] @xl/field:items-start @xl/field:gap-x-6"
+};
+
+const labelColumnClassName: Record<FieldOrientation, string> = {
+	vertical: "",
+	horizontal: "pt-2",
+	responsive: "@xl/field:pt-2"
+};
+
+const controlColumnClassName: Record<FieldOrientation, string> = {
+	vertical: "",
+	horizontal: "col-start-2",
+	responsive: "@xl/field:col-start-2"
+};
+
+/**
+ * Field wrapper: label, control, hint, error. Independent of any form library.
+ * Adapts to the width of its own container (`@container`), not the window.
+ */
+export function Field({
+	label,
+	htmlFor,
+	description,
+	error,
+	required,
+	labelAside,
+	orientation = "responsive",
+	messageId,
+	className,
+	children,
+	...props
+}: FieldProps) {
+	const message = error ?? description;
+
+	return (
+		<div
+			data-slot="field"
+			className={cn("@container/field w-full", className)}
+			{...props}
+		>
+			<div
+				data-invalid={error ? true : undefined}
+				className={cn("group/field", orientationClassName[orientation])}
+			>
+				{label || labelAside ? (
+					<div
+						className={cn(
+							"flex min-h-4 items-center justify-between gap-2",
+							labelColumnClassName[orientation]
+						)}
+					>
+						{label ? (
+							<Label
+								htmlFor={htmlFor}
+								className="group-data-[invalid=true]/field:text-destructive"
+							>
+								{label}
+								{required ? (
+									<span aria-hidden className="text-destructive">
+										*
+									</span>
+								) : null}
+							</Label>
+						) : (
+							<span />
+						)}
+						{labelAside ? (
+							<div className="text-xs text-muted-foreground">{labelAside}</div>
+						) : null}
+					</div>
+				) : null}
+				<div
+					className={cn(
+						"flex min-w-0 flex-col gap-2",
+						!label && !labelAside && controlColumnClassName[orientation]
+					)}
+				>
+					{children}
+					{message ? (
+						<p
+							id={messageId}
+							data-slot={error ? "field-error" : "field-description"}
+							className={cn(
+								"text-sm",
+								error ? "text-destructive" : "text-muted-foreground"
+							)}
+						>
+							{message}
+						</p>
+					) : null}
+				</div>
+			</div>
+		</div>
+	);
+}
