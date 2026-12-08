@@ -260,7 +260,7 @@ export function ComboboxChipsInput({
 		<ComboboxPrimitive.Input
 			data-slot="combobox-chips-input"
 			className={cn(
-				"h-6 min-w-16 flex-1 bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground md:text-sm",
+				"h-6 min-w-16 flex-1 bg-transparent px-2 text-base outline-none placeholder:text-muted-foreground md:text-sm",
 				className
 			)}
 			{...props}

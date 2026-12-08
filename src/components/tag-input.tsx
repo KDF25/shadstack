@@ -38,6 +38,7 @@ export type TagInputProps = {
 };
 
 const TAG_SIZE_CLASS: Record<BadgeSize, string> = {
+	default: "h-7 gap-0.5 pe-0.5 ps-2.5 text-sm pointer-coarse:h-8",
 	sm: "h-6 gap-0.5 pe-0.5 ps-2 text-xs pointer-coarse:h-7",
 	md: "h-7 gap-0.5 pe-0.5 ps-2.5 text-sm pointer-coarse:h-8",
 	lg: "h-8 gap-1 pe-1 ps-3 text-sm pointer-coarse:h-9"

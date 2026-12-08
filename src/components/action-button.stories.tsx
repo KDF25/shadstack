@@ -59,20 +59,24 @@ export const Loading: Story = {
 	)
 };
 
-export const AsyncClick: Story = {
+export const WithRequest: Story = {
 	render: function Render() {
 		const [count, setCount] = useState(0);
+		const [saving, setSaving] = useState(false);
 		return (
 			<div className="flex flex-wrap items-center gap-3">
 				<ActionButton
 					icon={<SaveIcon />}
+					loading={saving}
 					loadingText="Saving"
 					onClick={async () => {
+						setSaving(true);
 						await wait(1500);
+						setSaving(false);
 						setCount((value) => value + 1);
 					}}
 				>
-					Save (returns a Promise)
+					Save
 				</ActionButton>
 				<span className="text-sm text-muted-foreground">Saved {count} times</span>
 			</div>

@@ -32,6 +32,8 @@ export type ResponsiveDialogProps = {
 	/** On mobile the sheet takes the full screen height (long forms, chats) */
 	fullHeightOnMobile?: boolean;
 	className?: string;
+	/** Classes of the body around children: `p-0` when the content brings its own padding and scroll */
+	bodyClassName?: string;
 	/** Scrolls on its own between the sticky header and footer */
 	children: ReactNode;
 };
@@ -54,6 +56,7 @@ export function ResponsiveDialog({
 	size = "md",
 	fullHeightOnMobile = false,
 	className,
+	bodyClassName,
 	children
 }: ResponsiveDialogProps) {
 	return (
@@ -78,7 +81,12 @@ export function ResponsiveDialog({
 						</DialogDescription>
 					) : null}
 				</DialogHeader>
-				<div className="scrollbar-thin flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
+				<div
+					className={cn(
+						"scrollbar-thin flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-4 sm:px-6",
+						bodyClassName
+					)}
+				>
 					{children}
 				</div>
 				{footer ? (

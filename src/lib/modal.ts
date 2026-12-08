@@ -9,11 +9,13 @@ export const overlayClassName =
 export const modalContentClassName = [
 	"fixed z-50 grid w-full gap-4 bg-background shadow-lg outline-none duration-200",
 	"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0",
+	// padding without breakpoint prefix: `p-0` / `p-4` from className overrides it everywhere
+	"p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]",
 	// mobile: bottom sheet
-	"inset-x-0 bottom-0 max-h-[90dvh] overflow-y-auto rounded-t-2xl border-t p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]",
+	"inset-x-0 bottom-0 max-h-[90dvh] overflow-y-auto rounded-t-2xl border-t",
 	"data-open:slide-in-from-bottom data-closed:slide-out-to-bottom",
 	// desktop: centered window
-	"sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:max-h-[85dvh] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border sm:p-6",
+	"sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:max-h-[85dvh] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border",
 	"sm:data-open:slide-in-from-bottom-0 sm:data-closed:slide-out-to-bottom-0 sm:data-open:zoom-in-95 sm:data-closed:zoom-out-95"
 ].join(" ");
 

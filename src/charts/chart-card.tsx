@@ -37,7 +37,11 @@ export function ChartCard({
 				<div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
 					<div className="flex min-w-0 flex-wrap items-center gap-2">
 						<CardTitle>{title}</CardTitle>
-						{badge ? <Badge variant="secondary">{badge}</Badge> : null}
+						{badge ? (
+							<Badge size="sm" variant="secondary">
+								{badge}
+							</Badge>
+						) : null}
 					</div>
 					{actions}
 				</div>

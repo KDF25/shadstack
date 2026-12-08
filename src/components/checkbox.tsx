@@ -15,6 +15,8 @@ export function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) 
 				"peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input shadow-xs outline-none transition-shadow dark:bg-input/30",
 				"pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5 pointer-coarse:after:content-['']",
 				"data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground",
+				// `dark:` comes later in the CSS than `data-*`: repeat the checked fill for the dark theme
+				"dark:data-checked:bg-primary dark:data-indeterminate:bg-primary",
 				"focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
 				"aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
 				"data-disabled:cursor-not-allowed data-disabled:opacity-50",

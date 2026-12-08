@@ -11,7 +11,8 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
 		<div
 			data-slot="card"
 			className={cn(
-				"@container/card flex flex-col gap-4 rounded-xl border bg-card py-4 text-card-foreground shadow-sm @md/card:gap-6 @md/card:py-6",
+				// The card cannot query its own container: its own gap and padding go by the viewport
+				"@container/card flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm max-sm:gap-4 max-sm:py-4",
 				className
 			)}
 			{...props}
@@ -24,7 +25,7 @@ export function CardHeader({ className, ...props }: ComponentProps<"div">) {
 		<div
 			data-slot="card-header"
 			className={cn(
-				"grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-4 has-data-[slot=card-action]:grid-cols-[1fr_auto] @md/card:px-6 [.border-b]:pb-4 @md/card:[.border-b]:pb-6",
+				"grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] max-sm:px-4 [.border-b]:pb-6",
 				className
 			)}
 			{...props}
@@ -70,7 +71,7 @@ export function CardContent({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card-content"
-			className={cn("px-4 @md/card:px-6", className)}
+			className={cn("px-6 max-sm:px-4", className)}
 			{...props}
 		/>
 	);
@@ -81,10 +82,7 @@ export function CardFooter({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card-footer"
-			className={cn(
-				"flex flex-col-reverse gap-2 px-4 @md/card:flex-row @md/card:items-center @md/card:justify-end @md/card:px-6 [.border-t]:pt-4 @md/card:[.border-t]:pt-6",
-				className
-			)}
+			className={cn("flex items-center px-6 max-sm:px-4 [.border-t]:pt-6", className)}
 			{...props}
 		/>
 	);

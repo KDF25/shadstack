@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
  */
 export const buttonVariants = cva(
 	[
-		"inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none",
+		"group/button inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none active:not-aria-[haspopup]:translate-y-px",
 		"disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress",
 		"focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
 		"aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
@@ -15,14 +15,13 @@ export const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-				secondary:
-					"bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
+				default: "bg-primary text-primary-foreground hover:bg-primary/90",
+				secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
 				outline:
 					"border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
 				ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
 				destructive:
-					"bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
+					"bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
 				/** Destructive action that shouldn't shout: "Remove", "Cancel subscription" */
 				destructiveOutline:
 					"border border-destructive/40 bg-background text-destructive shadow-xs hover:bg-destructive/10 hover:text-destructive focus-visible:ring-destructive/20 dark:bg-input/30 dark:hover:bg-destructive/20",

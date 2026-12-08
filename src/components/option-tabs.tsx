@@ -11,16 +11,16 @@ export const optionTabVariants = cva(
 			variant: {
 				/** Segmented control with a sliding filled indicator */
 				default:
-					"z-1 rounded-md px-3 py-1.5 text-muted-foreground data-active:text-primary-foreground pointer-coarse:py-2.5",
+					"z-1 rounded-lg px-3 py-1.5 text-muted-foreground data-active:text-primary-foreground pointer-coarse:py-2.5",
 				/** "Tongue" tabs: underline with a tinted active tab */
 				tongue:
-					"rounded-t-lg border-b-2 border-transparent px-4 py-2 text-muted-foreground hover:border-primary hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary pointer-coarse:py-3",
+					"rounded-t-lg border-b-2 border-transparent py-2 pr-3 pl-4 text-muted-foreground hover:border-primary hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary pointer-coarse:py-3",
 				/** Joined outlined buttons */
 				outline:
-					"rounded-none border bg-background px-3 py-1.5 shadow-xs first:rounded-l-lg last:rounded-r-lg hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary dark:border-input dark:bg-input/30 pointer-coarse:py-2.5",
+					"rounded-none border bg-background px-3 py-1.5 shadow-xs first:rounded-l-lg last:rounded-r-lg hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary dark:border-input dark:bg-input/30 dark:data-active:border-primary dark:data-active:bg-accent/50 pointer-coarse:py-2.5",
 				/** Separate outlined cards */
 				bigOutline:
-					"rounded-lg border bg-background px-4 py-2.5 shadow-xs hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary dark:border-input dark:bg-input/30"
+					"rounded-lg border bg-background px-4 py-2.5 shadow-xs hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary dark:border-input dark:bg-input/30 dark:data-active:border-primary dark:data-active:bg-accent/50"
 			}
 		},
 		defaultVariants: { variant: "default" }
@@ -38,7 +38,7 @@ export function OptionTabs({ className, ...props }: TabsPrimitive.Root.Props) {
 	return (
 		<TabsPrimitive.Root
 			data-slot="option-tabs"
-			className={cn("flex min-w-0 flex-col gap-3", className)}
+			className={cn("flex min-w-0 flex-col gap-2", className)}
 			{...props}
 		/>
 	);
@@ -47,7 +47,7 @@ export function OptionTabs({ className, ...props }: TabsPrimitive.Root.Props) {
 export type OptionTabsListProps = TabsPrimitive.List.Props & {
 	/** Look of all triggers in the list */
 	variant?: OptionTabVariant;
-	/** Triggers share the width equally (default for `default`); otherwise — by content with horizontal scroll */
+	/** Full width. `default` tabs are always of equal width (the widest label); other variants share the width equally */
 	stretch?: boolean;
 	/**
 	 * Tabs don't fit (phone): the list scrolls instead of squeezing the triggers, and the active
@@ -109,7 +109,7 @@ export function OptionTabsList({
 	children,
 	...props
 }: OptionTabsListProps) {
-	const equal = !scrollable && (stretch ?? variant === "default");
+	const fullWidth = !scrollable && Boolean(stretch);
 	const ref = useScrollActiveTab(scrollable);
 	return (
 		<VariantContext.Provider value={variant}>
@@ -121,9 +121,12 @@ export function OptionTabsList({
 					"scrollbar-none flex max-w-full items-stretch overflow-x-auto",
 					scrollable
 						? "w-full justify-start *:data-[slot=option-tabs-trigger]:shrink-0"
-						: equal
-							? "w-full *:data-[slot=option-tabs-trigger]:flex-1"
-							: "w-fit",
+						: variant === "default"
+							? // Segmented control: tabs of equal width (the widest label), the list fits its content
+								cn("grid auto-cols-fr grid-flow-col", fullWidth ? "w-full" : "w-fit")
+							: fullWidth
+								? "w-full *:data-[slot=option-tabs-trigger]:flex-1"
+								: "w-fit",
 					listVariantClassName[variant],
 					className
 				)}

@@ -66,6 +66,8 @@ export type MultiSelectProps = {
 	/** Overrides `messages.noResults` */
 	emptyText?: ReactNode;
 	hideClearAllButton?: boolean;
+	/** Selected options leave the list (they are shown as chips). `false` — keep them with a check. Default `true` */
+	hideSelected?: boolean;
 	displayMode?: MultiSelectDisplayMode;
 	badgeVariant?: BadgeVariantProps["variant"];
 	disabled?: boolean;
@@ -109,6 +111,7 @@ export function MultiSelect({
 	hidePlaceholderWhenSelected = false,
 	emptyText,
 	hideClearAllButton = false,
+	hideSelected = true,
 	displayMode = "default",
 	badgeVariant = "secondary",
 	disabled,
@@ -170,12 +173,15 @@ export function MultiSelect({
 		![...source, ...selected].some(
 			(option) => option.label.toLowerCase() === trimmed.toLowerCase()
 		);
+	const visible = hideSelected
+		? source.filter((option) => !selected.some((item) => item.value === option.value))
+		: source;
 	const listItems = canCreate
 		? [
-				...source,
+				...visible,
 				{ value: CREATE_KEY, label: trimmed, __creatable: true } as MultiSelectOption
 			]
-		: source;
+		: visible;
 	const items = useMemo(
 		() => (groupBy ? groupOptions(listItems, groupBy) : listItems),
 		[listItems, groupBy]

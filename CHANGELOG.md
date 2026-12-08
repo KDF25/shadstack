@@ -6,6 +6,8 @@ features without breaking changes, `major` — breaking API changes (with a migr
 
 ## 0.4.0
 
+- **Breaking:** `ActionButton` keeps no state: loading comes only from `loading` (an async `onClick` no longer
+  turns it on).
 - **Breaking:** `DataState` defaults to `variant="inline"` (small loader inside a card). Pass
   `variant="block"` for a full-area loading state.
 

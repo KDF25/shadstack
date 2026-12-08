@@ -38,11 +38,6 @@ import { SmartTableFilters } from "./smart-table-filters";
 import { SmartTablePagination } from "./smart-table-pagination";
 
 /** View switcher width by tab count — full class names so Tailwind can see them */
-const VIEW_TABS_WIDTH: Record<number, string> = {
-	2: "w-24",
-	3: "w-36"
-};
-
 /**
  * Mobile hiding uses a px threshold like useIsMobile. `max-md` is in rem: with a large browser font
  * CSS would hide the switcher before JS drops the table, leaving no way out of it
@@ -306,8 +301,7 @@ function SmartTableInner<TData extends object>({
 				{useViewMode && (
 					<OptionTabsList
 						className={cn(
-							"h-9 shrink-0",
-							VIEW_TABS_WIDTH[viewModes.length] ?? "w-24",
+							"h-9 shrink-0 gap-2",
 							isSwitcherHiddenOnMobile && MOBILE_HIDDEN
 						)}
 					>
@@ -316,7 +310,7 @@ function SmartTableInner<TData extends object>({
 								key={item.type}
 								value={item.type}
 								// View switcher — no focus ring, the active tab is visible anyway
-								className="focus-visible:border-transparent focus-visible:ring-0"
+								className="focus-visible:border-transparent focus-visible:ring-0 [&_svg]:size-3"
 							>
 								{item.icon}
 							</OptionTabsTrigger>

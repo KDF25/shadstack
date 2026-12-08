@@ -150,7 +150,11 @@ function KpiChange({ change, invert }: { change: KpiCardChange; invert: boolean 
 		);
 	}
 	return (
-		<Badge variant={getChangeVariant(change.value, invert)} title={change.title}>
+		<Badge
+			size="sm"
+			variant={getChangeVariant(change.value, invert)}
+			title={change.title}
+		>
 			{change.value > 0 ? <ArrowUpIcon /> : null}
 			{change.value < 0 ? <ArrowDownIcon /> : null}
 			{change.label}
@@ -193,7 +197,7 @@ export function KpiCard({
 			{badges?.length ? (
 				<span className="mt-auto flex flex-wrap items-center gap-1.5">
 					{badges.map((badge) => (
-						<Badge key={badge} variant="secondary">
+						<Badge key={badge} size="sm" variant="secondary">
 							{badge}
 						</Badge>
 					))}

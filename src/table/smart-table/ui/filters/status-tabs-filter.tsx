@@ -47,7 +47,7 @@ export const StatusTabsFilter: FC<IStatusTabsFilterProps> = ({
 			onValueChange={handleChange}
 			className={cn("min-w-0 flex-[0_1_auto]", className)}
 		>
-			<OptionTabsList ref={listRef} stretch={false}>
+			<OptionTabsList ref={listRef} className="flex gap-2">
 				{statusTabs.map((tab) => (
 					<OptionTabsTrigger key={tab.value} value={tab.value}>
 						{tab.label}

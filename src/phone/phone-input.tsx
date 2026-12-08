@@ -26,7 +26,7 @@ export type PhoneInputProps = Omit<
 };
 
 function PhoneTextInput({ className, ...props }: ComponentProps<"input">) {
-	return <Input className={cn("rounded-s-none", className)} {...props} />;
+	return <Input className={cn("rounded-s-none rounded-e-lg", className)} {...props} />;
 }
 
 /**
@@ -86,15 +86,12 @@ export function PhoneInput({
 						value={selected}
 						onChange={(next) => setCountry(next?.value)}
 						disabled={selectDisabled}
-						showCallingCode
 						ariaProps={{ "aria-label": messages.phoneCountry }}
-						triggerClassName="flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-s-md border border-e-0 border-input bg-transparent px-3 shadow-xs outline-none transition-[color,box-shadow] hover:bg-accent focus-visible:z-10 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 pointer-coarse:h-11"
+						triggerClassName="flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-s-lg border border-e-0 border-input bg-background px-3 text-sm font-medium shadow-xs outline-none transition-[color,box-shadow] hover:bg-accent focus-visible:z-10 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 pointer-coarse:h-11"
 						trigger={
 							<>
 								<CountryFlag country={country} title={selected?.label} />
-								{selectDisabled ? null : (
-									<ChevronsUpDownIcon className="-me-1 size-4 opacity-50" />
-								)}
+								{selectDisabled ? null : <ChevronsUpDownIcon className="-me-2 size-4" />}
 							</>
 						}
 					/>

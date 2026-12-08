@@ -98,7 +98,7 @@ export function Field({
 				{label || labelAside ? (
 					<div
 						className={cn(
-							"flex min-h-4 items-center justify-between gap-2",
+							"flex items-center justify-between gap-2",
 							labelColumnClassName[orientation]
 						)}
 					>
