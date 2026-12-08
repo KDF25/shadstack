@@ -88,10 +88,9 @@ export function Field({
 		<div
 			data-slot="field"
 			className={cn(
-				// Only the responsive layout queries its own width; a container also loses
-				// its content width, so a label-less field could not size to its control
-				orientation === "responsive" && hasLabelRow && "@container/field",
-				"w-full",
+				// Only the responsive layout queries its own width. A container loses its content
+				// width, so it fills the row; any other field sizes to its control in a flex row
+				orientation === "responsive" && hasLabelRow && "@container/field w-full",
 				messageLayout === "reserved" && "relative mb-5",
 				className
 			)}

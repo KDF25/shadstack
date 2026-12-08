@@ -87,17 +87,18 @@ export function SelectContent({
 				<SelectPrimitive.Popup
 					data-slot="select-content"
 					className={cn(
-						"relative max-h-(--available-height) min-w-(--anchor-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+						// Thin scrollbar: Base UI shows the scroll arrows only with `alignItemWithTrigger`
+						"scrollbar-thin relative max-h-[min(24rem,var(--available-height))] min-w-(--anchor-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
 						popupAnimationClassName,
 						className
 					)}
 					{...props}
 				>
-					<SelectPrimitive.ScrollUpArrow className="flex w-full cursor-default items-center justify-center py-1">
+					<SelectPrimitive.ScrollUpArrow className="top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 text-muted-foreground/80">
 						<ChevronUpIcon className="size-4" />
 					</SelectPrimitive.ScrollUpArrow>
 					<SelectPrimitive.List>{children}</SelectPrimitive.List>
-					<SelectPrimitive.ScrollDownArrow className="flex w-full cursor-default items-center justify-center py-1">
+					<SelectPrimitive.ScrollDownArrow className="bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 text-muted-foreground/80">
 						<ChevronDownIcon className="size-4" />
 					</SelectPrimitive.ScrollDownArrow>
 				</SelectPrimitive.Popup>

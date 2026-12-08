@@ -4,7 +4,13 @@ All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org): `patch` — fixes, `minor` — new
 features without breaking changes, `major` — breaking API changes (with a migration note below).
 
-## 0.5.1
+## 0.6.1
+
+- `Field` has no `w-full`: in a flex row a field sizes to its control, as a plain block it still fills the
+  width. The responsive layout with a label keeps the full width it needs for its container.
+- `SelectContent`: at most 24rem high with a thin scrollbar.
+
+## 0.6.0
 
 - Form fields: `messageLayout="none"` — no hint/error line and no space for it (filters, toolbars).
 - `Field` without a label sizes to its control: `@container` is set only for the responsive layout with
