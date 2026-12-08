@@ -10,7 +10,7 @@ export type DataStateProps<T> = {
 	data: T | undefined | null;
 	isLoading: boolean;
 	isError?: boolean;
-	/** `block` (default) — full `LoadingState`; `inline` — a small loader, as in `ActionButton` */
+	/** `inline` (default) — a small loader inside a card, as in `ActionButton`; `block` — full `LoadingState` for a page or a section */
 	variant?: "block" | "inline";
 	/** Data arrived but is empty. Default: an empty array */
 	isEmpty?: (data: T) => boolean;
@@ -35,7 +35,7 @@ export function DataState<T>({
 	data,
 	isLoading,
 	isError,
-	variant = "block",
+	variant = "inline",
 	isEmpty = isEmptyArray,
 	loadingClassName,
 	error,

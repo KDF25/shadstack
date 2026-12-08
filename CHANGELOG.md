@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org): `patch` — fixes, `minor` — new
 features without breaking changes, `major` — breaking API changes (with a migration note below).
 
+## 0.4.0
+
+- **Breaking:** `DataState` defaults to `variant="inline"` (small loader inside a card). Pass
+  `variant="block"` for a full-area loading state.
+
 ## 0.3.0
 
 - **Breaking:** `Alert` API: `variant` (`secondary`, `primary`, `destructive`, `success`, `info`, `mono`,
