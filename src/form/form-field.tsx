@@ -617,7 +617,8 @@ export function FormField<
 	const controlId = `${id}-control`;
 	const messageId = `${id}-message`;
 	const error = resolveError(fieldState.error?.message, props.formatError, props.error);
-	const hasMessage = Boolean(error ?? props.description);
+	const hasMessage =
+		props.messageLayout !== "none" && Boolean(error ?? props.description);
 	const inlineLabel = props.fieldType === "checkbox" || props.fieldType === "switch";
 
 	const a11y: ControlA11yProps = {
@@ -726,7 +727,8 @@ export function FormControlField<
 				a11y: {
 					id: controlId,
 					"aria-invalid": fieldState.invalid,
-					"aria-describedby": error || description ? messageId : undefined
+					"aria-describedby":
+						messageLayout !== "none" && (error || description) ? messageId : undefined
 				}
 			})}
 		</Field>

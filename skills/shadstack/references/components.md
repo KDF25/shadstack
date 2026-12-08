@@ -82,6 +82,7 @@ Props marked with `*` are required. Server-safe helpers (`cn`, `buttonVariants`,
 | `SplitSlider` | `shadstack` | One thumb that splits a whole into two shares: "Men 40% — Women 60%". |
 | `FilterAccordion` | `shadstack` | Collapsible filter section with a checklist, counters, a skeleton and "show more" — for catalog sidebars. |
 | `Rating` | `shadstack` | Star rating. |
+| `ComboboxChip` | `shadstack` | Selected value as a badge; the remove button sits on its right edge. |
 | `ComboboxChips` | `shadstack` | Container for selected chips and the input in multiple mode. |
 | `ComboboxInput` | `shadstack` | Input with optional icon, clear and open buttons. |
 | `ComboboxStatus` | `shadstack` | Status line inside the popup (loading, hints). |
@@ -1198,6 +1199,22 @@ Stars get a 44px hit area on touch screens.
 | `aria-describedby` | `string` |  |  |
 | `id` | `string` |  |  |
 
+### ComboboxChip
+
+`import { ComboboxChip } from "shadstack";`
+
+Selected value as a badge; the remove button sits on its right edge.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `removable` | `boolean` | `true` | Remove button on the right. Default `true` |
+| `variant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning" \| "info" \| …` | `"secondary"` | Badge color, as in `Badge`. Default `secondary` |
+| `size` | `"default" \| "sm" \| "lg" \| "md" \| null` |  | Badge size, as in `Badge` |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `ComboboxChipsInput`, `ComboboxContent`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxItem`, `ComboboxList`
+
 ### ComboboxChips
 
 `import { ComboboxChips } from "shadstack";`
@@ -1206,7 +1223,7 @@ Container for selected chips and the input in multiple mode.
 
 Also accepts the props of the underlying element / Base UI primitive.
 
-Parts: `ComboboxChip`, `ComboboxChipsInput`, `ComboboxContent`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxItem`, `ComboboxList`
+Parts: `ComboboxChipsInput`, `ComboboxContent`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxItem`, `ComboboxList`
 
 ### ComboboxInput
 
@@ -1223,7 +1240,7 @@ Input with optional icon, clear and open buttons. The popup is anchored to this 
 
 Also accepts the props of the underlying element / Base UI primitive.
 
-Parts: `ComboboxChip`, `ComboboxChipsInput`, `ComboboxContent`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxItem`, `ComboboxList`
+Parts: `ComboboxChipsInput`, `ComboboxContent`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxItem`, `ComboboxList`
 
 ### ComboboxStatus
 
@@ -1233,7 +1250,7 @@ Status line inside the popup (loading, hints). Announced to screen readers.
 
 Also accepts the props of the underlying element / Base UI primitive.
 
-Parts: `ComboboxChip`, `ComboboxChipsInput`, `ComboboxContent`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxItem`, `ComboboxList`
+Parts: `ComboboxChipsInput`, `ComboboxContent`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxItem`, `ComboboxList`
 
 ### Autocomplete
 
@@ -1384,7 +1401,8 @@ creatable options, a limit, fixed options and grouping.
 | `hideClearAllButton` | `boolean` | `false` |  |
 | `hideSelected` | `boolean` | `true` | Selected options leave the list (they are shown as chips). `false` — keep them with a check. Default `true` |
 | `displayMode` | `MultiSelectDisplayMode` | `"default"` |  |
-| `badgeVariant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning" \| "info" \| …` | `"secondary"` |  |
+| `badgeVariant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning" \| "info" \| …` | `"secondary"` | Color of the selected-value badges. Default `secondary` |
+| `badgeSize` | `"default" \| "sm" \| "lg" \| "md" \| null` |  | Size of the selected-value badges |
 | `disabled` | `boolean` |  |  |
 | `id` | `string` |  |  |
 | `name` | `string` |  |  |
@@ -1977,7 +1995,8 @@ any other control goes through `FormControlField`.
 | `hideClearAllButton` | `boolean` |  | Only for `fieldType`: multiselect.  |
 | `hideSelected` | `boolean` |  | Only for `fieldType`: multiselect. Selected options leave the list (they are shown as chips). `false` — keep them with a check. Default `true` |
 | `displayMode` | `MultiSelectDisplayMode` |  | Only for `fieldType`: multiselect.  |
-| `badgeVariant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning" \| "info" \| …` |  | Only for `fieldType`: multiselect.  |
+| `badgeVariant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning" \| "info" \| …` |  | Only for `fieldType`: multiselect. Color of the selected-value badges. Default `secondary` |
+| `badgeSize` | `"default" \| "sm" \| "lg" \| "md" \| null` |  | Only for `fieldType`: multiselect. Size of the selected-value badges |
 | `renderItem` | `((item: LocationOption) => ReactNode)` |  | Only for `fieldType`: location.  |
 | `appearance` | `"pill" \| "card"` |  | Only for `fieldType`: checkboxGroup. `pill` — compact chips in a row; `card` — cards with icon and description in an adaptive grid |
 | `toggle` | `((value: string[], option: string) => string[])` |  | Only for `fieldType`: checkboxGroup. Custom toggle logic (mutually exclusive options etc.). Default — plain toggle |

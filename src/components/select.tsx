@@ -39,7 +39,7 @@ export function SelectTrigger({
 		<SelectPrimitive.Trigger
 			data-slot="select-trigger"
 			className={cn(
-				"flex h-9 w-full items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs outline-none transition-[color,box-shadow] pointer-coarse:h-11 md:text-sm dark:bg-input/30 dark:hover:bg-input/50",
+				"flex h-9 w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs outline-none transition-[color,box-shadow] pointer-coarse:h-11 md:text-sm dark:bg-input/30 dark:hover:bg-input/50",
 				"focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
 				"aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
 				"data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -126,7 +126,7 @@ export function SelectItem({
 		<SelectPrimitive.Item
 			data-slot="select-item"
 			className={cn(
-				"relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none pointer-coarse:py-2.5",
+				"relative flex w-full cursor-pointer select-none items-center gap-2 rounded-sm py-1.5 ps-8 pe-2 text-sm outline-none pointer-coarse:py-2.5",
 				"data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
 				"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className
@@ -136,7 +136,7 @@ export function SelectItem({
 			<SelectPrimitive.ItemText className="flex flex-1 items-center gap-2">
 				{children}
 			</SelectPrimitive.ItemText>
-			<SelectPrimitive.ItemIndicator className="absolute right-2 flex size-4 items-center justify-center">
+			<SelectPrimitive.ItemIndicator className="absolute start-2 flex size-4 items-center justify-center">
 				<CheckIcon className="size-4" />
 			</SelectPrimitive.ItemIndicator>
 		</SelectPrimitive.Item>

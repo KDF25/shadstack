@@ -240,6 +240,7 @@ export function DatePickerInput({
 					</AriaButton>
 				</div>
 				<AriaPopover
+					placement="bottom end"
 					offset={4}
 					className="z-50 rounded-lg border bg-popover text-popover-foreground shadow-lg outline-hidden data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95"
 				>

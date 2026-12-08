@@ -22,7 +22,7 @@ export function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Prop
 		<RadioPrimitive.Root
 			data-slot="radio-group-item"
 			className={cn(
-				"relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-input shadow-xs outline-none transition-[color,box-shadow] dark:bg-input/30",
+				"relative flex aspect-square size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input shadow-xs outline-none transition-[color,box-shadow] dark:bg-input/30",
 				"pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5 pointer-coarse:after:content-['']",
 				"data-checked:border-primary data-checked:bg-primary",
 				"focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",

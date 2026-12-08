@@ -12,7 +12,7 @@ export function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) 
 		<CheckboxPrimitive.Root
 			data-slot="checkbox"
 			className={cn(
-				"peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input shadow-xs outline-none transition-shadow dark:bg-input/30",
+				"peer relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-input shadow-xs outline-none transition-shadow dark:bg-input/30",
 				"pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5 pointer-coarse:after:content-['']",
 				"data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground",
 				// `dark:` comes later in the CSS than `data-*`: repeat the checked fill for the dark theme

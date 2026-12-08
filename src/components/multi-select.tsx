@@ -69,7 +69,10 @@ export type MultiSelectProps = {
 	/** Selected options leave the list (they are shown as chips). `false` — keep them with a check. Default `true` */
 	hideSelected?: boolean;
 	displayMode?: MultiSelectDisplayMode;
+	/** Color of the selected-value badges. Default `secondary` */
 	badgeVariant?: BadgeVariantProps["variant"];
+	/** Size of the selected-value badges */
+	badgeSize?: BadgeVariantProps["size"];
 	disabled?: boolean;
 	id?: string;
 	name?: string;
@@ -114,6 +117,7 @@ export function MultiSelect({
 	hideSelected = true,
 	displayMode = "default",
 	badgeVariant = "secondary",
+	badgeSize,
 	disabled,
 	id,
 	name,
@@ -209,6 +213,11 @@ export function MultiSelect({
 	);
 
 	const removable = selected.filter((option) => !option.fixed);
+	// A click on a badge removes it, the same as its cross
+	const remove = (option: MultiSelectOption) => {
+		if (disabled || option.fixed) return;
+		commit(selected.filter((item) => item.value !== option.value));
+	};
 
 	return (
 		<div className={cn("flex w-full flex-col gap-2", className)}>
@@ -218,10 +227,11 @@ export function MultiSelect({
 						<span
 							key={option.value}
 							className={cn(
-								badgeVariants({ variant: badgeVariant }),
-								"py-1 text-sm",
-								!option.fixed && "pr-1"
+								badgeVariants({ variant: badgeVariant, size: badgeSize }),
+								"relative pl-3 text-sm",
+								option.fixed ? "pr-3" : "cursor-pointer pr-8"
 							)}
+							onClick={() => remove(option)}
 						>
 							{option.label}
 							{!option.fixed ? (
@@ -229,10 +239,11 @@ export function MultiSelect({
 									type="button"
 									aria-label={`${messages.remove}: ${option.label}`}
 									disabled={disabled}
-									onClick={() =>
-										commit(selected.filter((item) => item.value !== option.value))
-									}
-									className="flex size-5 cursor-pointer items-center justify-center rounded-sm opacity-70 hover:opacity-100 [&_svg]:size-3"
+									onClick={(event) => {
+										event.stopPropagation();
+										remove(option);
+									}}
+									className="absolute end-0 top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full p-2 text-current opacity-70 transition-opacity hover:opacity-100 [&_svg]:size-3"
 								>
 									<XIcon />
 								</button>
@@ -270,7 +281,14 @@ export function MultiSelect({
 							<ComboboxChips>
 								{showChipsInInput
 									? value.map((option) => (
-											<ComboboxChip key={option.value} removable={!option.fixed}>
+											<ComboboxChip
+												key={option.value}
+												removable={!option.fixed}
+												variant={badgeVariant}
+												size={badgeSize}
+												className={option.fixed ? undefined : "cursor-pointer"}
+												onClick={() => remove(option)}
+											>
 												{option.label}
 											</ComboboxChip>
 										))

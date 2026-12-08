@@ -9,9 +9,11 @@ export type FieldOrientation = "vertical" | "horizontal" | "responsive";
  * Where the hint/error goes:
  * - `inline` (default) — in the flow below the control; appearing text pushes the content down;
  * - `reserved` — the field keeps a fixed line below itself and the text is placed there,
- *   so validation does not shift the layout. Long text is truncated.
+ *   so validation does not shift the layout. Long text is truncated;
+ * - `none` — no hint/error line and no space for it: for filters and toolbars whose value
+ *   cannot be invalid. An error still marks the control (`aria-invalid`).
  */
-export type FieldMessageLayout = "inline" | "reserved";
+export type FieldMessageLayout = "inline" | "reserved" | "none";
 
 export type FieldProps = Omit<ComponentProps<"div">, "children"> & {
 	/** Field label */
@@ -79,13 +81,17 @@ export function Field({
 	children,
 	...props
 }: FieldProps) {
-	const message = error ?? description;
+	const message = messageLayout === "none" ? undefined : (error ?? description);
+	const hasLabelRow = Boolean(label || labelAside);
 
 	return (
 		<div
 			data-slot="field"
 			className={cn(
-				"@container/field w-full",
+				// Only the responsive layout queries its own width; a container also loses
+				// its content width, so a label-less field could not size to its control
+				orientation === "responsive" && hasLabelRow && "@container/field",
+				"w-full",
 				messageLayout === "reserved" && "relative mb-5",
 				className
 			)}
@@ -95,7 +101,7 @@ export function Field({
 				data-invalid={error ? true : undefined}
 				className={cn("group/field", orientationClassName[orientation])}
 			>
-				{label || labelAside ? (
+				{hasLabelRow ? (
 					<div
 						className={cn(
 							"flex items-center justify-between gap-2",

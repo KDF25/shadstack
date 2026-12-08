@@ -5,6 +5,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { popupAnimationClassName } from "../lib/popup";
 import { useUIMessages } from "../provider/ui-provider";
+import { type BadgeVariantProps, badgeVariants } from "../variants/badge";
 
 /**
  * Combobox building blocks (Base UI): an input with a filtered list. Ready-made selects —
@@ -135,7 +136,7 @@ export function ComboboxItem({
 		<ComboboxPrimitive.Item
 			data-slot="combobox-item"
 			className={cn(
-				"relative flex w-full cursor-default select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none pointer-coarse:py-2.5",
+				"relative flex w-full cursor-pointer select-none items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none pointer-coarse:py-2.5",
 				"data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
 				"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 				className
@@ -222,19 +223,32 @@ export function ComboboxChips({
 	);
 }
 
+export type ComboboxChipProps = ComboboxPrimitive.Chip.Props & {
+	/** Remove button on the right. Default `true` */
+	removable?: boolean;
+	/** Badge color, as in `Badge`. Default `secondary` */
+	variant?: BadgeVariantProps["variant"];
+	/** Badge size, as in `Badge` */
+	size?: BadgeVariantProps["size"];
+};
+
+/** Selected value as a badge; the remove button sits on its right edge. */
 export function ComboboxChip({
 	className,
 	children,
 	removable = true,
+	variant = "secondary",
+	size,
 	...props
-}: ComboboxPrimitive.Chip.Props & { removable?: boolean }) {
+}: ComboboxChipProps) {
 	const messages = useUIMessages();
 	return (
 		<ComboboxPrimitive.Chip
 			data-slot="combobox-chip"
 			className={cn(
-				"flex h-6 max-w-full items-center gap-1 rounded-sm bg-secondary px-1.5 text-xs font-medium text-secondary-foreground outline-none focus-within:ring-2 focus-within:ring-ring/50 pointer-coarse:h-7",
-				removable && "pr-0.5",
+				badgeVariants({ variant, size }),
+				"relative max-w-full pl-3 text-sm outline-none focus-within:ring-2 focus-within:ring-ring/50",
+				removable ? "pr-8" : "pr-3",
 				className
 			)}
 			{...props}
@@ -243,7 +257,7 @@ export function ComboboxChip({
 			{removable ? (
 				<ComboboxPrimitive.ChipRemove
 					aria-label={messages.remove}
-					className="flex size-5 cursor-pointer items-center justify-center rounded-sm opacity-60 hover:opacity-100 [&_svg]:size-3"
+					className="absolute end-0 top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full p-2 text-current opacity-70 transition-opacity hover:opacity-100 [&_svg]:size-3"
 				>
 					<XIcon />
 				</ComboboxPrimitive.ChipRemove>

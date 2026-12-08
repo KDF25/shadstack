@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org): `patch` — fixes, `minor` — new
 features without breaking changes, `major` — breaking API changes (with a migration note below).
 
+## 0.5.1
+
+- Form fields: `messageLayout="none"` — no hint/error line and no space for it (filters, toolbars).
+- `Field` without a label sizes to its control: `@container` is set only for the responsive layout with
+  a label, so `className="w-auto"` in a flex row no longer collapses the field.
+- `MultiSelect` / `ComboboxChip`: selected values are badges (`badgeVariant`, new `badgeSize`), the cross
+  on the right edge; a click on a badge removes it.
+- Pointer cursor on `SelectTrigger`, select / combobox / menu items, `Checkbox`, `RadioGroupItem`.
+- `SelectItem`: the check mark moved to the left.
+- `DatePickerInput`: the calendar opens aligned to the right edge of the field.
+
 ## 0.5.0
 
 - `Sidebar` (`SidebarProvider`, `SidebarInset`, menu, submenu, rail, trigger, `useSidebar`): collapses to
