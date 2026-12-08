@@ -17,6 +17,9 @@ export type UIMessages = {
 	selectPlaceholder: string;
 	emptyTitle: string;
 	emptyDescription: string;
+	/** Empty table — usually because of filters */
+	tableEmptyTitle: string;
+	tableEmptyDescription: string;
 	errorTitle: string;
 	errorDescription: string;
 	noData: string;
@@ -191,16 +194,19 @@ export const enMessages: UIMessages = {
 	selectPlaceholder: "Select…",
 	emptyTitle: "Nothing here yet",
 	emptyDescription: "When there is data, it will show up here.",
+	tableEmptyTitle: "No results found",
+	tableEmptyDescription:
+		"Try adjusting your filters or search to find what you're looking for.",
 	errorTitle: "Something went wrong",
 	errorDescription: "We couldn't load this content.",
 	noData: "No data",
 	sortAscending: "Sort ascending",
 	sortDescending: "Sort descending",
 	paginationLabel: "Pagination",
-	previousPage: "Previous page",
-	nextPage: "Next page",
+	previousPage: "Go to previous page",
+	nextPage: "Go to next page",
 	pageOf: "Page {page} of {pageCount}",
-	firstPage: "First page",
+	firstPage: "Go to first page",
 	loadMore: "Load more",
 	emptyValue: "—",
 	nothingToPreview: "Nothing to preview",
@@ -218,7 +224,7 @@ export const enMessages: UIMessages = {
 	showMore: "Show more",
 	rating: "Rating",
 	rowsPerPage: "Rows per page",
-	lastPage: "Last page",
+	lastPage: "Go to last page",
 	status: "Status",
 	columns: "Columns",
 	toggleColumns: "Toggle columns",

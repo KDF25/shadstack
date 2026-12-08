@@ -2,7 +2,7 @@ import { AlertCircleIcon, InboxIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn";
-import { useUIMessages } from "../provider/ui-provider";
+import { useUIMessages, useUISlots } from "../provider/ui-provider";
 import { Button } from "./button";
 import { Spinner } from "./spinner";
 
@@ -36,10 +36,15 @@ export function EmptyState({
 	...props
 }: StateProps) {
 	const messages = useUIMessages();
+	const slots = useUISlots();
 
 	return (
 		<div data-slot="empty-state" className={cn(stateClassName, className)} {...props}>
-			<StateIcon>{icon ?? <InboxIcon />}</StateIcon>
+			{!icon && slots.emptyIcon ? (
+				slots.emptyIcon
+			) : (
+				<StateIcon>{icon ?? <InboxIcon />}</StateIcon>
+			)}
 			<div className="flex max-w-sm flex-col gap-1">
 				<h3 className="font-semibold">{title ?? messages.emptyTitle}</h3>
 				<p className="text-sm text-muted-foreground">
@@ -69,6 +74,7 @@ export function ErrorState({
 	...props
 }: ErrorStateProps) {
 	const messages = useUIMessages();
+	const slots = useUISlots();
 
 	return (
 		<div
@@ -77,7 +83,11 @@ export function ErrorState({
 			className={cn(stateClassName, className)}
 			{...props}
 		>
-			<StateIcon>{icon ?? <AlertCircleIcon className="text-destructive" />}</StateIcon>
+			{!icon && slots.errorIcon ? (
+				slots.errorIcon
+			) : (
+				<StateIcon>{icon ?? <AlertCircleIcon className="text-destructive" />}</StateIcon>
+			)}
 			<div className="flex max-w-sm flex-col gap-1">
 				<h3 className="font-semibold">{title ?? messages.errorTitle}</h3>
 				<p className="text-sm text-muted-foreground">
@@ -105,6 +115,7 @@ export function LoadingState({
 	...props
 }: Omit<StateProps, "icon" | "action" | "description">) {
 	const messages = useUIMessages();
+	const slots = useUISlots();
 
 	return (
 		<div
@@ -113,8 +124,17 @@ export function LoadingState({
 			className={cn(stateClassName, className)}
 			{...props}
 		>
-			<Spinner className="size-6 text-muted-foreground" />
-			<p className="text-sm text-muted-foreground">{title ?? messages.loading}</p>
+			{slots.loader ? (
+				<>
+					{slots.loader}
+					<span className="sr-only">{title ?? messages.loading}</span>
+				</>
+			) : (
+				<>
+					<Spinner className="size-6 text-muted-foreground" />
+					<p className="text-sm text-muted-foreground">{title ?? messages.loading}</p>
+				</>
+			)}
 		</div>
 	);
 }

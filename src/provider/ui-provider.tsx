@@ -2,9 +2,23 @@ import { createContext, type ReactNode, useContext, useMemo } from "react";
 
 import { enMessages, type UIMessages } from "./messages";
 
-type UIContextValue = { locale: string; messages: UIMessages };
+/** Brand visuals of data states, set once for the whole app */
+export type UISlots = {
+	/** Replaces the spinner and text of `LoadingState` (and `DataState` in `block` mode) */
+	loader?: ReactNode;
+	/** Icon of `EmptyState` when none is passed; rendered as is, without the round badge */
+	emptyIcon?: ReactNode;
+	/** Icon of `ErrorState` when none is passed; rendered as is, without the round badge */
+	errorIcon?: ReactNode;
+};
 
-const UIContext = createContext<UIContextValue>({ locale: "en", messages: enMessages });
+type UIContextValue = { locale: string; messages: UIMessages; slots: UISlots };
+
+const UIContext = createContext<UIContextValue>({
+	locale: "en",
+	messages: enMessages,
+	slots: {}
+});
 
 export type UIProviderProps = {
 	/**
@@ -18,6 +32,8 @@ export type UIProviderProps = {
 	 * (`{ cancel: t("cancel") }`). Partial: missing keys fall back to English.
 	 */
 	messages?: Partial<UIMessages>;
+	/** Brand loader and state icons — see `UISlots` */
+	slots?: UISlots;
 	children: ReactNode;
 };
 
@@ -31,10 +47,17 @@ export type UIProviderProps = {
  * <UIProvider locale="de" messages={de}>{children}</UIProvider>
  * ```
  */
-export function UIProvider({ locale = "en", messages, children }: UIProviderProps) {
+const NO_SLOTS: UISlots = {};
+
+export function UIProvider({
+	locale = "en",
+	messages,
+	slots = NO_SLOTS,
+	children
+}: UIProviderProps) {
 	const value = useMemo(
-		() => ({ locale, messages: { ...enMessages, ...messages } }),
-		[locale, messages]
+		() => ({ locale, messages: { ...enMessages, ...messages }, slots }),
+		[locale, messages, slots]
 	);
 
 	return <UIContext.Provider value={value}>{children}</UIContext.Provider>;
@@ -43,6 +66,11 @@ export function UIProvider({ locale = "en", messages, children }: UIProviderProp
 /** Kit strings from the nearest `UIProvider` (or the English defaults). */
 export function useUIMessages(): UIMessages {
 	return useContext(UIContext).messages;
+}
+
+/** Brand loader and state icons from the nearest `UIProvider`. */
+export function useUISlots(): UISlots {
+	return useContext(UIContext).slots;
 }
 
 /** UI language (BCP 47) from the nearest `UIProvider`; "en" without one. */

@@ -1,6 +1,6 @@
 import { AlertCircleIcon } from "lucide-react";
 
-import { Alert, AlertDescription } from "./alert";
+import { Alert, AlertContent, AlertDescription, AlertIcon } from "./alert";
 
 export type ApiErrorAlertProps = {
 	/** Server error text. Nothing is rendered when empty */
@@ -12,9 +12,13 @@ export type ApiErrorAlertProps = {
 export function ApiErrorAlert({ message, className }: ApiErrorAlertProps) {
 	if (!message) return null;
 	return (
-		<Alert variant="destructive" className={className}>
-			<AlertCircleIcon />
-			<AlertDescription>{message}</AlertDescription>
+		<Alert variant="destructive" appearance="light" className={className}>
+			<AlertIcon>
+				<AlertCircleIcon />
+			</AlertIcon>
+			<AlertContent>
+				<AlertDescription>{message}</AlertDescription>
+			</AlertContent>
 		</Alert>
 	);
 }

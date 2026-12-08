@@ -4,6 +4,22 @@ All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org): `patch` — fixes, `minor` — new
 features without breaking changes, `major` — breaking API changes (with a migration note below).
 
+## 0.3.0
+
+- **Breaking:** `Alert` API: `variant` (`secondary`, `primary`, `destructive`, `success`, `info`, `mono`,
+  `warning`), `appearance` (`solid`, `outline`, `light`, `stroke`), `size`, `icon`, `close` / `onClose`;
+  parts `AlertIcon`, `AlertContent`, `AlertToolbar`.
+- **Breaking:** `DataState` in `inline` mode shows `DotsRing` (as `ActionButton`) instead of the spinner.
+- Pagination labels: "Go to next page" / "Go to previous page" / "Go to first page" / "Go to last page".
+- Form fields: `messageLayout` (`inline` | `reserved` — a fixed line for the hint/error, no layout
+  shift), external `error`, `formatError` (e.g. translate validation keys), `defaultValue`.
+- `UIProvider slots`: brand `loader`, `emptyIcon`, `errorIcon` for the data states.
+- `Badge`: soft palette (`red` … `violet`), `solid`, `info`, sizes `sm` / `md` / `lg`.
+- `SmartTable`: controlled `sorting` / `onSortingChange` (server sorting), `getRowId`; empty table texts
+  `tableEmptyTitle` / `tableEmptyDescription`.
+- `OptionTabsList scrollable`, `TooltipProvider`, `TagInput tagSize`, `FieldPreview` label with a colon
+  in the stacked layout.
+
 ## 0.2.1
 
 - Fix: 0.2.0 was published without `dist`. The build now runs on `prepack` (both `npm pack` and `npm publish`).

@@ -7,6 +7,14 @@ import { popupAnimationClassName } from "../lib/popup";
  * Hint on hover/focus. Touch screens have no hover —
  * never hide essential information in a tooltip.
  */
+/**
+ * Shared delay for the tooltips inside: after one opens, the next opens instantly.
+ * Optional — tooltips work without it.
+ */
+export function TooltipProvider(props: TooltipPrimitive.Provider.Props) {
+	return <TooltipPrimitive.Provider {...props} />;
+}
+
 export function Tooltip(props: TooltipPrimitive.Root.Props) {
 	return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
 }

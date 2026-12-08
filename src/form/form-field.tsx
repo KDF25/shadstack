@@ -20,7 +20,11 @@ import { Rating, type RatingProps } from "../components/rating";
 import { TagInput, type TagInputProps } from "../components/tag-input";
 import { Slider } from "../components/slider";
 import { UnitInput, type UnitInputProps } from "../components/unit-input";
-import { Field, type FieldOrientation } from "../components/field";
+import {
+	Field,
+	type FieldMessageLayout,
+	type FieldOrientation
+} from "../components/field";
 import { Input } from "../components/input";
 import { NumberInput } from "../components/number-input";
 import { Label } from "../components/label";
@@ -63,10 +67,21 @@ type BaseFieldProps<
 	labelAside?: ReactNode;
 	/** Label and control layout. Default `responsive` — see `Field` */
 	orientation?: FieldOrientation;
+	/** Hint/error placement. Default `inline`; `reserved` keeps a line for it — see `Field` */
+	messageLayout?: FieldMessageLayout;
 	/** Disables the control (passed to react-hook-form as well) */
 	disabled?: boolean;
 	/** Classes of the field wrapper */
 	className?: string;
+	/** Error shown when the field itself is valid — e.g. a server error for this field */
+	error?: ReactNode;
+	/**
+	 * Turns a validation message into what is shown — e.g. `(key) => t(key)` when schema messages
+	 * are translation keys
+	 */
+	formatError?: (message: string) => ReactNode;
+	/** Initial value registered with react-hook-form when the form has none for this name */
+	defaultValue?: unknown;
 };
 
 type NativeInputProps = Omit<
@@ -219,6 +234,16 @@ function useResolvedControl<TFieldValues extends FieldValues>(
 	return resolved;
 }
 
+/** Validation message (formatted) wins over the external error */
+function resolveError(
+	message: string | undefined,
+	formatError: ((message: string) => ReactNode) | undefined,
+	external: ReactNode
+): ReactNode {
+	if (message) return formatError ? formatError(message) : message;
+	return external || undefined;
+}
+
 /** Strips wrapper props, leaving the props of the control itself. */
 function omitBase<T extends BaseFieldProps<FieldValues, string> & { fieldType?: string }>(
 	props: T
@@ -234,6 +259,10 @@ function omitBase<T extends BaseFieldProps<FieldValues, string> & { fieldType?: 
 		disabled: _disabled,
 		className: _className,
 		fieldType: _fieldType,
+		error: _error,
+		formatError: _formatError,
+		messageLayout: _messageLayout,
+		defaultValue: _defaultValue,
 		...rest
 	} = props;
 	return rest;
@@ -578,13 +607,16 @@ export function FormField<
 	const { field, fieldState } = useController({
 		control,
 		name: props.name,
-		disabled: props.disabled
+		disabled: props.disabled,
+		...(props.defaultValue !== undefined
+			? { defaultValue: props.defaultValue as never }
+			: {})
 	});
 	const messages = useUIMessages();
 	const id = useId();
 	const controlId = `${id}-control`;
 	const messageId = `${id}-message`;
-	const error = fieldState.error?.message;
+	const error = resolveError(fieldState.error?.message, props.formatError, props.error);
 	const hasMessage = Boolean(error ?? props.description);
 	const inlineLabel = props.fieldType === "checkbox" || props.fieldType === "switch";
 
@@ -603,6 +635,7 @@ export function FormField<
 			required={props.required}
 			labelAside={props.labelAside}
 			orientation={props.orientation}
+			messageLayout={props.messageLayout}
 			messageId={messageId}
 			className={props.className}
 		>
@@ -654,20 +687,25 @@ export function FormControlField<
 	required,
 	labelAside,
 	orientation,
+	messageLayout,
 	disabled,
 	className,
+	error: externalError,
+	formatError,
+	defaultValue,
 	render
 }: FormControlFieldProps<TFieldValues, TName>) {
 	const resolvedControl = useResolvedControl(control);
 	const { field, fieldState } = useController({
 		control: resolvedControl,
 		name,
-		disabled
+		disabled,
+		...(defaultValue !== undefined ? { defaultValue: defaultValue as never } : {})
 	});
 	const id = useId();
 	const controlId = `${id}-control`;
 	const messageId = `${id}-message`;
-	const error = fieldState.error?.message;
+	const error = resolveError(fieldState.error?.message, formatError, externalError);
 
 	return (
 		<Field
@@ -678,6 +716,7 @@ export function FormControlField<
 			required={required}
 			labelAside={labelAside}
 			orientation={orientation}
+			messageLayout={messageLayout}
 			messageId={messageId}
 			className={className}
 		>

@@ -14,6 +14,8 @@ export const ru: UIMessages = {
 	selectPlaceholder: "Выберите…",
 	emptyTitle: "Здесь пока пусто",
 	emptyDescription: "Когда появятся данные, они будут здесь.",
+	tableEmptyTitle: "Ничего не найдено",
+	tableEmptyDescription: "Попробуйте изменить фильтры или поисковый запрос.",
 	errorTitle: "Что-то пошло не так",
 	errorDescription: "Не удалось загрузить данные.",
 	noData: "Нет данных",

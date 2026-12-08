@@ -5,6 +5,14 @@ import { Label } from "./label";
 
 export type FieldOrientation = "vertical" | "horizontal" | "responsive";
 
+/**
+ * Where the hint/error goes:
+ * - `inline` (default) — in the flow below the control; appearing text pushes the content down;
+ * - `reserved` — the field keeps a fixed line below itself and the text is placed there,
+ *   so validation does not shift the layout. Long text is truncated.
+ */
+export type FieldMessageLayout = "inline" | "reserved";
+
 export type FieldProps = Omit<ComponentProps<"div">, "children"> & {
 	/** Field label */
 	label?: ReactNode;
@@ -25,6 +33,8 @@ export type FieldProps = Omit<ComponentProps<"div">, "children"> & {
 	 * - `responsive` (default) — above in a narrow container, on the left from `@xl` (36rem) container width.
 	 */
 	orientation?: FieldOrientation;
+	/** Hint/error placement. Default `inline` */
+	messageLayout?: FieldMessageLayout;
 	/** Id of the hint/error element — pass it to the control's `aria-describedby` */
 	messageId?: string;
 	/** The control: input, select, your own component */
@@ -63,6 +73,7 @@ export function Field({
 	required,
 	labelAside,
 	orientation = "responsive",
+	messageLayout = "inline",
 	messageId,
 	className,
 	children,
@@ -73,7 +84,11 @@ export function Field({
 	return (
 		<div
 			data-slot="field"
-			className={cn("@container/field w-full", className)}
+			className={cn(
+				"@container/field w-full",
+				messageLayout === "reserved" && "relative mb-5",
+				className
+			)}
 			{...props}
 		>
 			<div
@@ -120,6 +135,8 @@ export function Field({
 							data-slot={error ? "field-error" : "field-description"}
 							className={cn(
 								"text-sm",
+								messageLayout === "reserved" &&
+									"absolute inset-x-1 -bottom-5 truncate leading-5",
 								error ? "text-destructive" : "text-muted-foreground"
 							)}
 						>

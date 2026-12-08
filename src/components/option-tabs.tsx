@@ -1,6 +1,6 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva, type VariantProps } from "class-variance-authority";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 
 import { cn } from "../lib/cn";
 
@@ -49,6 +49,11 @@ export type OptionTabsListProps = TabsPrimitive.List.Props & {
 	variant?: OptionTabVariant;
 	/** Triggers share the width equally (default for `default`); otherwise — by content with horizontal scroll */
 	stretch?: boolean;
+	/**
+	 * Tabs don't fit (phone): the list scrolls instead of squeezing the triggers, and the active
+	 * tab scrolls into view. Overrides `stretch`
+	 */
+	scrollable?: boolean;
 };
 
 const listVariantClassName: Record<OptionTabVariant, string> = {
@@ -62,22 +67,63 @@ const listVariantClassName: Record<OptionTabVariant, string> = {
  * Tab list. Doesn't fit — scrolls horizontally. In `default` variant a filled indicator
  * slides under the active tab (follows its real size and position).
  */
+/** Smoothly scrolls the active tab to the start of the list — horizontally only, not the page */
+function useScrollActiveTab(enabled: boolean) {
+	const ref = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		const list = ref.current;
+		if (!enabled || !list) return;
+		let frame = 0;
+		const scroll = () => {
+			cancelAnimationFrame(frame);
+			// Next frame: after the browser's own jump to the focused tab
+			frame = requestAnimationFrame(() => {
+				const active = list.querySelector<HTMLElement>('[role="tab"][data-active]');
+				if (!active) return;
+				const padding = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+				const offset =
+					active.getBoundingClientRect().left -
+					list.getBoundingClientRect().left -
+					padding;
+				list.scrollTo?.({ left: list.scrollLeft + offset, behavior: "smooth" });
+			});
+		};
+		scroll();
+		const observer = new MutationObserver(scroll);
+		observer.observe(list, { subtree: true, attributeFilter: ["data-active"] });
+		return () => {
+			observer.disconnect();
+			cancelAnimationFrame(frame);
+		};
+	}, [enabled]);
+
+	return ref;
+}
+
 export function OptionTabsList({
 	variant = "default",
 	stretch,
+	scrollable = false,
 	className,
 	children,
 	...props
 }: OptionTabsListProps) {
-	const equal = stretch ?? variant === "default";
+	const equal = !scrollable && (stretch ?? variant === "default");
+	const ref = useScrollActiveTab(scrollable);
 	return (
 		<VariantContext.Provider value={variant}>
 			<TabsPrimitive.List
+				ref={ref}
 				data-slot="option-tabs-list"
 				data-variant={variant}
 				className={cn(
 					"scrollbar-none flex max-w-full items-stretch overflow-x-auto",
-					equal ? "w-full *:data-[slot=option-tabs-trigger]:flex-1" : "w-fit",
+					scrollable
+						? "w-full justify-start *:data-[slot=option-tabs-trigger]:shrink-0"
+						: equal
+							? "w-full *:data-[slot=option-tabs-trigger]:flex-1"
+							: "w-fit",
 					listVariantClassName[variant],
 					className
 				)}

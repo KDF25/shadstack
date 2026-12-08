@@ -1,7 +1,8 @@
 import {
 	type ColumnDef,
 	type OnChangeFn,
-	type PaginationState
+	type PaginationState,
+	type SortingState
 } from "@tanstack/react-table";
 import { type FC, type ReactNode } from "react";
 
@@ -96,6 +97,11 @@ export interface ISmartTableProps<TData extends object> extends Omit<
 	pagination?: PaginationState;
 	defaultPageSize?: number;
 	onPaginationChange?: OnChangeFn<PaginationState>;
+	/** Server-side sorting: state lives outside, rows arrive already ordered */
+	sorting?: SortingState;
+	onSortingChange?: OnChangeFn<SortingState>;
+	/** Stable row id: cell state doesn't jump to another row when a refetch reorders data */
+	getRowId?: (row: TData) => string;
 	getSubRows?: (row: TData) => TData[] | undefined;
 	getRowCanExpand?: (row: { original: TData }) => boolean;
 	onRowsReorder?: (oldIndex: number, newIndex: number) => void;

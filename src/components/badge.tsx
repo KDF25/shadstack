@@ -6,13 +6,16 @@ import { type BadgeVariantProps, badgeVariants } from "../variants/badge";
 
 export type BadgeProps = useRender.ComponentProps<"span"> & BadgeVariantProps;
 
-/** Short status or category label. Variants: default, secondary, outline, destructive, success, warning. */
-export function Badge({ className, variant, render, ...props }: BadgeProps) {
+/**
+ * Short status or category label. Semantic variants (default, secondary, outline, destructive,
+ * success, warning, info, solid) plus a soft palette (red … violet) for categorical values; sizes sm / md / lg.
+ */
+export function Badge({ className, variant, size, render, ...props }: BadgeProps) {
 	return useRender({
 		defaultTagName: "span",
 		render,
 		props: mergeProps<"span">(
-			{ className: cn(badgeVariants({ variant }), className) },
+			{ className: cn(badgeVariants({ variant, size }), className) },
 			props
 		),
 		state: { slot: "badge", variant }

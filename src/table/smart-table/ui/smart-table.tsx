@@ -84,6 +84,9 @@ function SmartTableInner<TData extends object>({
 	pagination: externalPagination,
 	defaultPageSize = 10,
 	onPaginationChange: externalOnPaginationChange,
+	sorting: externalSorting,
+	onSortingChange: externalOnSortingChange,
+	getRowId,
 	search,
 	onSearchChange,
 	minSearchLength,
@@ -111,7 +114,9 @@ function SmartTableInner<TData extends object>({
 	const pagination = externalPagination ?? internalPagination;
 	const onPaginationChange = externalOnPaginationChange ?? setInternalPagination;
 
-	const [sorting, setSorting] = useState<SortingState>([]);
+	const [internalSorting, setInternalSorting] = useState<SortingState>([]);
+	const sorting = externalSorting ?? internalSorting;
+	const onSortingChange = externalOnSortingChange ?? setInternalSorting;
 	const getColumnIds = useCallback(
 		(cols: typeof columns) =>
 			cols
@@ -145,7 +150,8 @@ function SmartTableInner<TData extends object>({
 		initialState: {
 			expanded: defaultExpanded || {}
 		},
-		onSortingChange: setSorting,
+		onSortingChange,
+		manualSorting: externalSorting !== undefined,
 		onPaginationChange,
 		onColumnFiltersChange: setColumnFilters,
 		onColumnVisibilityChange: setColumnVisibility,
@@ -163,6 +169,7 @@ function SmartTableInner<TData extends object>({
 		paginateExpandedRows: false,
 		getRowCanExpand: getRowCanExpand as any,
 		getSubRows,
+		getRowId,
 		columnResizeMode: "onChange",
 		enableSortingRemoval: false,
 		autoResetPageIndex: false,

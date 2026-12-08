@@ -4,7 +4,7 @@ import { type ClipboardEvent, type KeyboardEvent, useState } from "react";
 import { cn } from "../lib/cn";
 import { formatMessage } from "../lib/format-message";
 import { useUIMessages } from "../provider/ui-provider";
-import { type BadgeVariantProps, badgeVariants } from "../variants/badge";
+import { type BadgeSize, type BadgeVariantProps, badgeVariants } from "../variants/badge";
 
 type BadgeVariant = NonNullable<BadgeVariantProps["variant"]>;
 
@@ -26,6 +26,8 @@ export type TagInputProps = {
 	/** Badge variant per tag — e.g. highlight invalid ones */
 	getTagVariant?: (tag: string) => BadgeVariant;
 	tagVariant?: BadgeVariant;
+	/** Size of the tag badges. Default `md` */
+	tagSize?: BadgeSize;
 	/** Tags under the input (default) or inline with it */
 	layout?: "stacked" | "inline";
 	id?: string;
@@ -33,6 +35,12 @@ export type TagInputProps = {
 	className?: string;
 	"aria-invalid"?: boolean | "true" | "false";
 	"aria-describedby"?: string;
+};
+
+const TAG_SIZE_CLASS: Record<BadgeSize, string> = {
+	sm: "h-6 gap-0.5 pe-0.5 ps-2 text-xs pointer-coarse:h-7",
+	md: "h-7 gap-0.5 pe-0.5 ps-2.5 text-sm pointer-coarse:h-8",
+	lg: "h-8 gap-1 pe-1 ps-3 text-sm pointer-coarse:h-9"
 };
 
 /**
@@ -52,6 +60,7 @@ export function TagInput({
 	normalize,
 	getTagVariant,
 	tagVariant = "secondary",
+	tagSize = "md",
 	layout = "stacked",
 	id,
 	name,
@@ -111,7 +120,7 @@ export function TagInput({
 					key={`${tag}-${index}`}
 					className={cn(
 						badgeVariants({ variant: getTagVariant?.(tag) ?? tagVariant }),
-						"h-7 gap-0.5 pe-0.5 ps-2.5 text-sm pointer-coarse:h-8"
+						TAG_SIZE_CLASS[tagSize]
 					)}
 				>
 					{tag}

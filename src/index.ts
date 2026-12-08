@@ -3,7 +3,9 @@ export {
 	UIProvider,
 	useUILocale,
 	useUIMessages,
-	type UIProviderProps
+	useUISlots,
+	type UIProviderProps,
+	type UISlots
 } from "./provider/ui-provider";
 export { enMessages, type UIMessages } from "./provider/messages";
 
@@ -11,7 +13,12 @@ export { enMessages, type UIMessages } from "./provider/messages";
 export { cn } from "./lib/cn";
 export { formatMessage } from "./lib/format-message";
 export { buttonVariants, type ButtonVariantProps } from "./variants/button";
-export { badgeVariants, type BadgeVariantProps } from "./variants/badge";
+export {
+	badgeVariants,
+	type BadgeSize,
+	type BadgeVariant,
+	type BadgeVariantProps
+} from "./variants/badge";
 
 // Hooks
 export { useIsMobile, useMediaQuery } from "./hooks/use-media-query";
@@ -43,7 +50,16 @@ export { Badge, type BadgeProps } from "./components/badge";
 export { Separator } from "./components/separator";
 export { Skeleton } from "./components/skeleton";
 export { Avatar, AvatarFallback, AvatarImage } from "./components/avatar";
-export { Alert, AlertDescription, AlertTitle } from "./components/alert";
+export {
+	Alert,
+	AlertContent,
+	AlertDescription,
+	AlertIcon,
+	AlertTitle,
+	AlertToolbar,
+	alertVariants,
+	type AlertProps
+} from "./components/alert";
 
 // Containers and navigation
 export {
@@ -59,6 +75,7 @@ export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/tabs";
 export {
 	Tooltip,
 	TooltipContent,
+	TooltipProvider,
 	TooltipTrigger,
 	type TooltipContentProps
 } from "./components/tooltip";
@@ -122,7 +139,12 @@ export {
 export { ConfirmHost, requestConfirm, type ConfirmOptions } from "./components/confirm";
 
 // Layout and data
-export { Field, type FieldOrientation, type FieldProps } from "./components/field";
+export {
+	Field,
+	type FieldMessageLayout,
+	type FieldOrientation,
+	type FieldProps
+} from "./components/field";
 export { PageHeader, type PageHeaderProps } from "./components/page-header";
 export { AutoGrid, type AutoGridProps } from "./components/auto-grid";
 export {

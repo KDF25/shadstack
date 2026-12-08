@@ -53,7 +53,7 @@ export function FieldPreview({
 
 	return (
 		<div className={cn("flex min-w-0 flex-col gap-1", className)}>
-			<span className="text-xs font-semibold text-muted-foreground">{label}</span>
+			<span className="text-xs font-semibold text-muted-foreground">{label}:</span>
 			{valueNode ??
 				(copy ? (
 					<CopyableValue value={value} kind={copy} className="self-start font-medium" />

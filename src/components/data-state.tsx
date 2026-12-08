@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn";
-import { Spinner } from "./spinner";
+import { DotsRing } from "./loaders";
 import { EmptyState, type ErrorStateProps, ErrorState, LoadingState } from "./states";
 
 type StateProps = Parameters<typeof EmptyState>[0];
@@ -10,7 +10,7 @@ export type DataStateProps<T> = {
 	data: T | undefined | null;
 	isLoading: boolean;
 	isError?: boolean;
-	/** `block` (default) — full `LoadingState`; `inline` — a small spinner */
+	/** `block` (default) — full `LoadingState`; `inline` — a small loader, as in `ActionButton` */
 	variant?: "block" | "inline";
 	/** Data arrived but is empty. Default: an empty array */
 	isEmpty?: (data: T) => boolean;
@@ -47,7 +47,7 @@ export function DataState<T>({
 			<LoadingState className={loadingClassName} />
 		) : (
 			<div className={cn("flex justify-center py-6", loadingClassName)}>
-				<Spinner className="size-5 text-primary" />
+				<DotsRing className="size-5 text-primary" />
 			</div>
 		);
 	}
