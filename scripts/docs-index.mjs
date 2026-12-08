@@ -38,8 +38,11 @@ const program = ts.createProgram(
 );
 const checker = program.getTypeChecker();
 
+// TypeScript reports file names with "/" on every OS; on Windows srcDir has "\\"
+const srcPrefix = srcDir.replaceAll("\\", "/");
 const isOwnDeclaration = (declaration) =>
-	declaration && declaration.getSourceFile().fileName.startsWith(srcDir);
+	declaration &&
+	declaration.getSourceFile().fileName.replaceAll("\\", "/").startsWith(srcPrefix);
 
 const docOf = (symbol) =>
 	ts.displayPartsToString(symbol.getDocumentationComment(checker)).trim();
