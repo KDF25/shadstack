@@ -42,6 +42,9 @@ Props marked with `*` are required. Server-safe helpers (`cn`, `buttonVariants`,
 | `Drawer` | `shadstack` | Sheet that slides from an edge and closes with a swipe — the native mobile pattern. |
 | `DrawerFooter` | `shadstack` | Drawer buttons, stacked full width. |
 | `ConfirmHost` | `shadstack` | Renders `requestConfirm` dialogs. |
+| `AlertDialog` | `shadstack` | Modal that demands an answer: no close button, a backdrop click does not close it. |
+| `AlertDialogClose` | `shadstack` | Closes the dialog. |
+| `AlertDialogContent` | `shadstack` | Adaptive: a bottom sheet on mobile, a centered window from `sm` up. |
 | `Field` | `shadstack` | Field wrapper: label, control, hint, error. |
 | `PageHeader` | `shadstack` | Page or section header: title, description, actions. |
 | `AutoGrid` | `shadstack` | Adaptive grid without breakpoints: the column count follows the available width. |
@@ -54,6 +57,12 @@ Props marked with `*` are required. Server-safe helpers (`cn`, `buttonVariants`,
 | `ApiErrorAlert` | `shadstack` | Server error under form fields. |
 | `CopyableValue` | `shadstack` | Value copied by click. |
 | `ScrollContainer` | `shadstack` | Scrollable area with a thin scrollbar and contained overscroll (scrolling inside does not scroll the page on mobile). |
+| `ScrollArea` | `shadstack` | Scrollable area with an overlay scrollbar that takes no layout space and appears only when the content overflows. |
+| `SidebarInset` | `shadstack` | Page content next to the sidebar. |
+| `SidebarMenuButton` | `shadstack` | Menu item button. |
+| `SidebarMenuSubButton` | `shadstack` | Submenu link. |
+| `SidebarProvider` | `shadstack` | Layout root with a sidebar: holds the open state, the Ctrl/⌘+B shortcut and writes the state to the `sidebar_state` cookie (read it on the server for `defaultOpen`). |
+| `SidebarRail` | `shadstack` | Thin clickable edge of the sidebar that toggles it. |
 | `SelectableCard` | `shadstack` | Card that can be selected: plans, delivery options, templates. |
 | `FieldPreview` | `shadstack` | Read-only "label: value" pair for detail pages and cards. |
 | `FieldPreviewSkeleton` | `shadstack` | Skeleton with the same layout as `FieldPreview`. |
@@ -158,6 +167,11 @@ Props marked with `*` are required. Server-safe helpers (`cn`, `buttonVariants`,
 | `PdfToolbar` | `shadstack/pdf` | Sticky document toolbar: page N of M, paging, zoom, download. |
 | `PdfSkeleton` | `shadstack/pdf` | Blank A4 sheets while the PDF loads. |
 | `Toaster` | `shadstack/toast` | Toast container (sonner) in kit colors. |
+| `Carousel` | `shadstack/carousel` | Slider with swipe, arrow keys and prev/next buttons. |
+| `CarouselContent` | `shadstack/carousel` | Slide track. |
+| `Command` | `shadstack/command` | Filterable list with keyboard navigation. |
+| `CommandDialog` | `shadstack/command` | Command palette in a modal. |
+| `CommandCheck` | `shadstack/command` | Selected-item mark on the right of a `CommandItem`. |
 
 ## `shadstack`
 
@@ -534,6 +548,46 @@ Parts: `DrawerClose`, `DrawerContent`, `DrawerDescription`, `DrawerHeader`, `Dra
 Renders `requestConfirm` dialogs. Mount once in the app root.
 Adaptive: a bottom sheet with full-width buttons on mobile.
 
+### AlertDialog
+
+`import { AlertDialog } from "shadstack";`
+
+Modal that demands an answer: no close button, a backdrop click does not close it.
+For a one-off "Are you sure?" prefer `requestConfirm`.
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogTitle`, `AlertDialogTrigger`
+
+### AlertDialogClose
+
+`import { AlertDialogClose } from "shadstack";`
+
+Closes the dialog. Styled as a button: `variant` and `size` as in `Button`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "destructiveOutline" \| …` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg" \| "xl" \| "icon" \| "icon-sm" \| null` | `"default"` |  |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogTitle`, `AlertDialogTrigger`
+
+### AlertDialogContent
+
+`import { AlertDialogContent } from "shadstack";`
+
+Adaptive: a bottom sheet on mobile, a centered window from `sm` up.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "lg" \| "xl" \| "md" \| "full"` | `"sm"` | Max width from `sm` up. Default `sm` |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogTitle`, `AlertDialogTrigger`
+
 ### Field
 
 `import { Field } from "shadstack";`
@@ -728,6 +782,99 @@ Scrollable area with a thin scrollbar and contained overscroll
 | `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | Scroll direction. Default `vertical` |
 
 Also accepts the props of the underlying element / Base UI primitive.
+
+### ScrollArea
+
+`import { ScrollArea } from "shadstack";`
+
+Scrollable area with an overlay scrollbar that takes no layout space and appears
+only when the content overflows. For a native scrollbar use `ScrollContainer`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | Scrollbars to render. Default `vertical` |
+| `viewportClassName` | `string` |  | Classes of the scrolling viewport: put the height limit here (`max-h-80`) |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `ScrollBar`
+
+### SidebarInset
+
+`import { SidebarInset } from "shadstack";`
+
+Page content next to the sidebar.
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `Sidebar`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupAction`, `SidebarGroupContent`, `SidebarGroupLabel`, `SidebarHeader`, `SidebarInput`, `SidebarMenu`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuItem`, `SidebarMenuSkeleton`, `SidebarMenuSub`, `SidebarMenuSubItem`, `SidebarSeparator`, `SidebarTrigger`
+
+### SidebarMenuButton
+
+`import { SidebarMenuButton } from "shadstack";`
+
+Menu item button. Router links via `render={<Link to="…" />}`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "outline" \| null` | `"default"` |  |
+| `size` | `"default" \| "sm" \| "lg" \| null` | `"default"` |  |
+| `isActive` | `boolean` | `false` |  |
+| `tooltip` | `string \| TooltipContentProps` |  | Shown on the right while the sidebar is collapsed to icons |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `Sidebar`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupAction`, `SidebarGroupContent`, `SidebarGroupLabel`, `SidebarHeader`, `SidebarInput`, `SidebarMenu`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuItem`, `SidebarMenuSkeleton`, `SidebarMenuSub`, `SidebarMenuSubItem`, `SidebarSeparator`, `SidebarTrigger`
+
+### SidebarMenuSubButton
+
+`import { SidebarMenuSubButton } from "shadstack";`
+
+Submenu link. Router links via `render={<Link to="…" />}`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md"` | `"md"` |  |
+| `isActive` | `boolean` | `false` |  |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `Sidebar`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupAction`, `SidebarGroupContent`, `SidebarGroupLabel`, `SidebarHeader`, `SidebarInput`, `SidebarMenu`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuItem`, `SidebarMenuSkeleton`, `SidebarMenuSub`, `SidebarMenuSubItem`, `SidebarSeparator`, `SidebarTrigger`
+
+### SidebarProvider
+
+`import { SidebarProvider } from "shadstack";`
+
+Layout root with a sidebar: holds the open state, the Ctrl/⌘+B shortcut and
+writes the state to the `sidebar_state` cookie (read it on the server for `defaultOpen`).
+Below `md` the sidebar becomes a sheet.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `true` | Initial desktop state when uncontrolled. Default `true` |
+| `open` | `boolean` |  |  |
+| `onOpenChange` | `((open: boolean) => void)` |  |  |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+```tsx
+<SidebarProvider>
+  <Sidebar collapsible="icon">…</Sidebar>
+  <SidebarInset>…</SidebarInset>
+</SidebarProvider>
+```
+
+Parts: `Sidebar`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupAction`, `SidebarGroupContent`, `SidebarGroupLabel`, `SidebarHeader`, `SidebarInput`, `SidebarMenu`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuItem`, `SidebarMenuSkeleton`, `SidebarMenuSub`, `SidebarMenuSubItem`, `SidebarSeparator`, `SidebarTrigger`
+
+### SidebarRail
+
+`import { SidebarRail } from "shadstack";`
+
+Thin clickable edge of the sidebar that toggles it.
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `Sidebar`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupAction`, `SidebarGroupContent`, `SidebarGroupLabel`, `SidebarHeader`, `SidebarInput`, `SidebarMenu`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuItem`, `SidebarMenuSkeleton`, `SidebarMenuSub`, `SidebarMenuSubItem`, `SidebarSeparator`, `SidebarTrigger`
 
 ### SelectableCard
 
@@ -1660,6 +1807,7 @@ Parts: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbPage`, `Brea
 - `useIsMobile` — `true` when the window is narrower than the `md` breakpoint (768px).
 - `useMediaQuery` — Subscribes to a media query. Returns `defaultValue` on the server and during hydration, so prefer CSS classes (`sm:`, `@md:`) for layout switches and use the hook for logic that CSS cannot express.
 - `useCopyToClipboard` — Copies text to the clipboard and keeps a `copied` flag for UI feedback.
+- `useSidebar` — Sidebar state and controls. Must be used inside `SidebarProvider`.
 - `useSearchParamState` — State stored in a URL search param (`?tab=reviews`) via the History API, without a router. Works with Next.js App Router and plain SPAs. With React Router prefer its `useSearchParams` and pass the value to controlled components instead.
 
 ### Utilities and values
@@ -1675,6 +1823,7 @@ Parts: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbPage`, `Brea
 - `buttonVariants` — Button classes. A pure function without React: style a link in a server component — `<Link className={buttonVariants({ variant: "outline" })}>`.
 - `badgeVariants` — Badge classes. A pure function — usable in server components too.
 - `alertVariants`
+- `sidebarMenuButtonVariants`
 - `escapeHtml` — Escapes `& < > " '` for safe insertion into HTML.
 - `getHtmlText` — Plain text without tags — for short captions and list previews.
 - `isHtmlContent` — `true` when the string contains at least one HTML tag.
@@ -2709,6 +2858,107 @@ Also accepts the props of the underlying element / Base UI primitive.
 ### Hooks
 
 - `useAutosaveToast` — One autosave toast updated in place (fixed id): never stacks, never shifts the layout. Typing shows nothing; a request shows "Saving…", then "Saved" briefly, or the problem. Feed it `status` from `useAutosave` (shadstack/form) or `useImageAutosave` (shadstack/upload).
+
+## `shadstack/carousel`
+
+### Carousel
+
+`import { Carousel } from "shadstack/carousel";`
+
+Slider with swipe, arrow keys and prev/next buttons.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `opts` | `Partial<OptionsType>` |  | Embla options (`loop`, `align`, …) |
+| `plugins` | `CreatePluginType<LoosePluginType, {}>[]` |  |  |
+| `orientation` | `"vertical" \| "horizontal"` | `"horizontal"` |  |
+| `setApi` | `((api: EmblaCarouselType) => void)` |  | Receives the Embla API: current slide, events, programmatic scroll |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+```tsx
+<Carousel opts={{ loop: true }}>
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+Parts: `CarouselItem`, `CarouselPrevious`, `CarouselNext`
+
+### CarouselContent
+
+`import { CarouselContent } from "shadstack/carousel";`
+
+Slide track. `className` goes to the track, `viewportClassName` — to its viewport.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `viewportClassName` | `string` |  | Classes of the clipping viewport around the track (e.g. `h-full`) |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `CarouselItem`, `CarouselPrevious`, `CarouselNext`
+
+### Hooks
+
+- `useCarousel` — Carousel state. Must be used inside `Carousel`.
+
+## `shadstack/command`
+
+### Command
+
+`import { Command } from "shadstack/command";`
+
+Filterable list with keyboard navigation. Inside a dialog use `CommandDialog`.
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandSeparator`, `CommandItem`, `CommandShortcut`
+
+### CommandDialog
+
+`import { CommandDialog } from "shadstack/command";`
+
+Command palette in a modal.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` |  |  |
+| `title` | `ReactNode` |  | Screen-reader title of the dialog. Defaults to `messages.search` |
+| `children` | `ReactNode` |  |  |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+```tsx
+<CommandDialog open={open} onOpenChange={setOpen}>
+  <CommandInput placeholder="Search…" />
+  <CommandList>
+    <CommandEmpty>Nothing found</CommandEmpty>
+    <CommandGroup heading="Pages">
+      <CommandItem onSelect={…}>Orders</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</CommandDialog>
+```
+
+Parts: `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandSeparator`, `CommandItem`, `CommandShortcut`
+
+### CommandCheck
+
+`import { CommandCheck } from "shadstack/command";`
+
+Selected-item mark on the right of a `CommandItem`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `ComponentType<{ className?: string; }>` | `Check` | Default — check mark |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandSeparator`, `CommandItem`, `CommandShortcut`
 
 ## `shadstack/locales`
 

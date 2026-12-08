@@ -26,6 +26,8 @@ const entries = [
 	{ file: join(srcDir, "phone/index.ts"), importPath: "shadstack/phone" },
 	{ file: join(srcDir, "pdf/index.ts"), importPath: "shadstack/pdf" },
 	{ file: join(srcDir, "toast/index.ts"), importPath: "shadstack/toast" },
+	{ file: join(srcDir, "carousel/index.ts"), importPath: "shadstack/carousel" },
+	{ file: join(srcDir, "command/index.ts"), importPath: "shadstack/command" },
 	{ file: join(srcDir, "locales/index.ts"), importPath: "shadstack/locales" }
 ];
 

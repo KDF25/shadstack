@@ -137,6 +137,18 @@ export {
 	type DrawerProps
 } from "./components/drawer";
 export { ConfirmHost, requestConfirm, type ConfirmOptions } from "./components/confirm";
+export {
+	AlertDialog,
+	AlertDialogClose,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+	type AlertDialogCloseProps,
+	type AlertDialogContentProps
+} from "./components/alert-dialog";
 
 // Layout and data
 export {
@@ -175,6 +187,41 @@ export {
 	ScrollContainer,
 	type ScrollContainerProps
 } from "./components/scroll-container";
+export { ScrollArea, ScrollBar, type ScrollAreaProps } from "./components/scroll-area";
+export {
+	Sidebar,
+	SidebarContent,
+	SidebarFooter,
+	SidebarGroup,
+	SidebarGroupAction,
+	SidebarGroupContent,
+	SidebarGroupLabel,
+	SidebarHeader,
+	SidebarInput,
+	SidebarInset,
+	SidebarMenu,
+	SidebarMenuAction,
+	SidebarMenuBadge,
+	SidebarMenuButton,
+	SidebarMenuItem,
+	SidebarMenuSkeleton,
+	SidebarMenuSub,
+	SidebarMenuSubButton,
+	SidebarMenuSubItem,
+	SidebarProvider,
+	SidebarRail,
+	SidebarSeparator,
+	SidebarTrigger,
+	sidebarMenuButtonVariants,
+	useSidebar,
+	type SidebarMenuActionProps,
+	type SidebarMenuButtonProps,
+	type SidebarMenuSkeletonProps,
+	type SidebarMenuSubButtonProps,
+	type SidebarProps,
+	type SidebarProviderProps,
+	type SidebarTriggerProps
+} from "./components/sidebar";
 export { SelectableCard, type SelectableCardProps } from "./components/selectable-card";
 export {
 	FieldPreview,

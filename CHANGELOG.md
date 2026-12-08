@@ -4,6 +4,21 @@ All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org): `patch` — fixes, `minor` — new
 features without breaking changes, `major` — breaking API changes (with a migration note below).
 
+## 0.5.0
+
+- `Sidebar` (`SidebarProvider`, `SidebarInset`, menu, submenu, rail, trigger, `useSidebar`): collapses to
+  icons or off canvas, a sheet below `md`, Ctrl/⌘+B, state in the `sidebar_state` cookie. Theme tokens
+  `--sidebar-*` added to `styles.css`.
+- `ScrollArea`: overlay scrollbar that takes no layout space; height limit via `viewportClassName`.
+- `AlertDialog`: modal without a close button that a backdrop click does not close; `AlertDialogClose`
+  is styled as a button (`variant`, `size`).
+- `shadstack/carousel`: `Carousel` on Embla (optional peer `embla-carousel-react` ^8),
+  `CarouselContent viewportClassName`, `useCarousel`.
+- `shadstack/command`: `Command`, `CommandDialog` (palette in a modal) and parts on cmdk (optional peer
+  `cmdk` ^1).
+- Messages: `toggleSidebar`, `sidebar`, `previousSlide`, `nextSlide`.
+- The component reference in `skills/` is complete again when built on Windows.
+
 ## 0.4.0
 
 - **Breaking:** `ActionButton` keeps no state: loading comes only from `loading` (an async `onClick` no longer

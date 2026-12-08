@@ -178,6 +178,10 @@ export type UIMessages = {
 	renderError: string;
 	renderErrorDescription: string;
 	tryAgain: string;
+	toggleSidebar: string;
+	sidebar: string;
+	previousSlide: string;
+	nextSlide: string;
 };
 
 /** English strings — the default and the fallback for missing keys. */
@@ -349,5 +353,9 @@ export const enMessages: UIMessages = {
 	more: "More",
 	renderError: "Something went wrong",
 	renderErrorDescription: "This part of the page failed to render.",
-	tryAgain: "Try again"
+	tryAgain: "Try again",
+	toggleSidebar: "Toggle sidebar",
+	sidebar: "Navigation",
+	previousSlide: "Previous slide",
+	nextSlide: "Next slide"
 };

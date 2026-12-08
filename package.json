@@ -1,6 +1,6 @@
 {
 	"name": "shadstack",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"description": "Adaptive, form-ready React UI kit on top of shadcn/ui, Base UI and Tailwind CSS v4. One package for every project.",
 	"license": "MIT",
 	"type": "module",
@@ -63,6 +63,14 @@
 			"types": "./dist/toast.d.ts",
 			"import": "./dist/toast.js"
 		},
+		"./carousel": {
+			"types": "./dist/carousel.d.ts",
+			"import": "./dist/carousel.js"
+		},
+		"./command": {
+			"types": "./dist/command.d.ts",
+			"import": "./dist/command.js"
+		},
 		"./utils": {
 			"types": "./dist/utils.d.ts",
 			"import": "./dist/utils.js"
@@ -111,7 +119,9 @@
 		"@tiptap/html": "^3.7.0",
 		"@tiptap/react": "^3.7.0",
 		"@tiptap/starter-kit": "^3.7.0",
+		"cmdk": "^1.1.0",
 		"date-fns": "^4.1.0",
+		"embla-carousel-react": "^8.6.0",
 		"html-react-parser": "^5.2.0",
 		"react": ">=18.3.0",
 		"react-aria-components": "^1.17.0",
@@ -161,7 +171,13 @@
 		"@tiptap/starter-kit": {
 			"optional": true
 		},
+		"cmdk": {
+			"optional": true
+		},
 		"date-fns": {
+			"optional": true
+		},
+		"embla-carousel-react": {
 			"optional": true
 		},
 		"html-react-parser": {
@@ -221,7 +237,9 @@
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"@vitejs/plugin-react": "^6.3.1",
+		"cmdk": "^1.1.1",
 		"date-fns": "^4.4.0",
+		"embla-carousel-react": "^8.6.0",
 		"html-react-parser": "^5.2.17",
 		"prettier": "^3.10.2",
 		"react": "^19.3.1",

@@ -22,7 +22,9 @@ export default defineConfig([
 			"date-field": "src/date-field/index.ts",
 			phone: "src/phone/index.ts",
 			pdf: "src/pdf/index.ts",
-			toast: "src/toast/index.ts"
+			toast: "src/toast/index.ts",
+			carousel: "src/carousel/index.ts",
+			command: "src/command/index.ts"
 		},
 		format: "esm",
 		platform: "neutral",

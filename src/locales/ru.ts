@@ -168,5 +168,9 @@ export const ru: UIMessages = {
 	more: "Ещё",
 	renderError: "Что-то пошло не так",
 	renderErrorDescription: "Эта часть страницы не отрисовалась.",
-	tryAgain: "Попробовать снова"
+	tryAgain: "Попробовать снова",
+	toggleSidebar: "Свернуть или развернуть меню",
+	sidebar: "Навигация",
+	previousSlide: "Предыдущий слайд",
+	nextSlide: "Следующий слайд"
 };
