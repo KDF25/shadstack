@@ -17,10 +17,10 @@ export const optionTabVariants = cva(
 					"rounded-t-lg border-b-2 border-transparent py-2 pr-3 pl-4 text-muted-foreground hover:border-primary hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary pointer-coarse:py-3",
 				/** Joined outlined buttons */
 				outline:
-					"rounded-none border bg-background px-3 py-1.5 shadow-xs first:rounded-l-lg last:rounded-r-lg hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary dark:border-input dark:bg-input/30 dark:data-active:border-primary dark:data-active:bg-accent/50 pointer-coarse:py-2.5",
+					"rounded-none border bg-card px-3 py-1.5 shadow-xs first:rounded-l-lg last:rounded-r-lg hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary dark:border-input dark:bg-input/30 dark:data-active:border-primary dark:data-active:bg-accent/50 pointer-coarse:py-2.5",
 				/** Separate outlined cards */
 				bigOutline:
-					"rounded-lg border bg-background px-4 py-2.5 shadow-xs hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary dark:border-input dark:bg-input/30 dark:data-active:border-primary dark:data-active:bg-accent/50"
+					"rounded-lg border bg-card px-4 py-2.5 shadow-xs hover:bg-accent hover:text-accent-foreground data-active:border-primary data-active:bg-accent/50 data-active:text-primary dark:border-input dark:bg-input/30 dark:data-active:border-primary dark:data-active:bg-accent/50"
 			}
 		},
 		defaultVariants: { variant: "default" }
@@ -47,13 +47,10 @@ export function OptionTabs({ className, ...props }: TabsPrimitive.Root.Props) {
 export type OptionTabsListProps = TabsPrimitive.List.Props & {
 	/** Look of all triggers in the list */
 	variant?: OptionTabVariant;
-	/** Full width. `default` tabs are always of equal width (the widest label); other variants share the width equally */
+	/** Full width: the tabs share it */
 	stretch?: boolean;
-	/**
-	 * Tabs don't fit (phone): the list scrolls instead of squeezing the triggers, and the active
-	 * tab scrolls into view. Overrides `stretch`
-	 */
-	scrollable?: boolean;
+	/** Tabs of equal width (the widest label). Default — only for `default` */
+	equalWidth?: boolean;
 };
 
 const listVariantClassName: Record<OptionTabVariant, string> = {
@@ -64,28 +61,30 @@ const listVariantClassName: Record<OptionTabVariant, string> = {
 };
 
 /**
- * Tab list. Doesn't fit — scrolls horizontally. In `default` variant a filled indicator
- * slides under the active tab (follows its real size and position).
+ * While the list doesn't fit, smoothly scrolls a hidden or cut active tab into view (to the
+ * nearest edge) — horizontally only, not the page
  */
-/** Smoothly scrolls the active tab to the start of the list — horizontally only, not the page */
-function useScrollActiveTab(enabled: boolean) {
+function useScrollActiveTab() {
 	const ref = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		const list = ref.current;
-		if (!enabled || !list) return;
+		if (!list) return;
 		let frame = 0;
 		const scroll = () => {
 			cancelAnimationFrame(frame);
 			// Next frame: after the browser's own jump to the focused tab
 			frame = requestAnimationFrame(() => {
+				if (list.scrollWidth <= list.clientWidth) return;
 				const active = list.querySelector<HTMLElement>('[role="tab"][data-active]');
 				if (!active) return;
 				const padding = parseFloat(getComputedStyle(list).paddingLeft) || 0;
-				const offset =
-					active.getBoundingClientRect().left -
-					list.getBoundingClientRect().left -
-					padding;
+				const tab = active.getBoundingClientRect();
+				const box = list.getBoundingClientRect();
+				const before = tab.left - box.left - padding;
+				const after = tab.right - box.right + padding;
+				const offset = before < 0 ? before : after > 0 ? after : 0;
+				if (offset === 0) return;
 				list.scrollTo?.({ left: list.scrollLeft + offset, behavior: "smooth" });
 			});
 		};
@@ -96,21 +95,25 @@ function useScrollActiveTab(enabled: boolean) {
 			observer.disconnect();
 			cancelAnimationFrame(frame);
 		};
-	}, [enabled]);
+	}, []);
 
 	return ref;
 }
 
+/**
+ * Tab list. Tabs never squeeze below their labels: when they don't fit, the list scrolls
+ * horizontally and keeps the active tab in view. In `default` variant a filled indicator
+ * slides under the active tab (follows its real size and position).
+ */
 export function OptionTabsList({
 	variant = "default",
-	stretch,
-	scrollable = false,
+	stretch = false,
+	equalWidth = variant === "default",
 	className,
 	children,
 	...props
 }: OptionTabsListProps) {
-	const fullWidth = !scrollable && Boolean(stretch);
-	const ref = useScrollActiveTab(scrollable);
+	const ref = useScrollActiveTab();
 	return (
 		<VariantContext.Provider value={variant}>
 			<TabsPrimitive.List
@@ -119,14 +122,11 @@ export function OptionTabsList({
 				data-variant={variant}
 				className={cn(
 					"scrollbar-none flex max-w-full items-stretch overflow-x-auto",
-					scrollable
-						? "w-full justify-start *:data-[slot=option-tabs-trigger]:shrink-0"
-						: variant === "default"
-							? // Segmented control: tabs of equal width (the widest label), the list fits its content
-								cn("grid auto-cols-fr grid-flow-col", fullWidth ? "w-full" : "w-fit")
-							: fullWidth
-								? "w-full *:data-[slot=option-tabs-trigger]:flex-1"
-								: "w-fit",
+					stretch ? "w-full" : "w-fit",
+					equalWidth
+						? // Equal columns that never get narrower than their label: wider than the list — it scrolls
+							"grid auto-cols-[minmax(max-content,1fr)] grid-flow-col"
+						: stretch && "*:data-[slot=option-tabs-trigger]:flex-1",
 					listVariantClassName[variant],
 					className
 				)}

@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org): `patch` — fixes, `minor` — new
 features without breaking changes, `major` — breaking API changes (with a migration note below).
 
+## 0.7.0
+
+- **Breaking:** `OptionTabsList` has no `scrollable`. Tabs never squeeze below their labels in any variant:
+  when they don't fit, the list scrolls horizontally and brings a hidden active tab into view.
+- `OptionTabsList equalWidth`: tabs of equal width (the widest label); on by default only for `default`.
+  `stretch` now means full width for every variant.
+- `outline` / `destructiveOutline` buttons and `outline` / `bigOutline` tabs use the card color, so they
+  stay solid on a page background that differs from the card.
+- `Card` keeps the same padding on phones (`py-6`, `px-6`, `gap-6`).
+- `SelectTrigger` text is `text-sm` on every screen (a button does not trigger iOS zoom).
+
 ## 0.6.1
 
 - `Field` has no `w-full`: in a flex row a field sizes to its control, as a plain block it still fills the

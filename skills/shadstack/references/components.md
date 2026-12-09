@@ -92,6 +92,7 @@ Props marked with `*` are required. Server-safe helpers (`cn`, `buttonVariants`,
 | `LocationSelect` | `shadstack` | Address / place search backed by any geocoder (Nominatim, Photon, Mapbox…). |
 | `MultiSelect` | `shadstack` | Multiple select with search: chips, keyboard removal (Backspace), local or server search, creatable options, a limit, fixed options and grouping. |
 | `OptionTabs` | `shadstack` | Styled tabs with four looks (segmented, tongue, outline, cards). |
+| `OptionTabsList` | `shadstack` | Tab list. |
 | `QueryTabs` | `shadstack` | Config-driven tabs for edit pages and dashboards. |
 | `TabSections` | `shadstack` | The same config as `QueryTabs`, rendered as stacked sections with `id={value}` — a long-form alternative. |
 | `Toggle` | `shadstack` | Two-state button (bold/italic, favorite). |
@@ -1418,7 +1419,25 @@ Styled tabs with four looks (segmented, tongue, outline, cards). Same API as `Ta
 
 Also accepts the props of the underlying element / Base UI primitive.
 
-Parts: `OptionTabsContent`, `OptionTabsList`, `OptionTabsTrigger`
+Parts: `OptionTabsContent`, `OptionTabsTrigger`
+
+### OptionTabsList
+
+`import { OptionTabsList } from "shadstack";`
+
+Tab list. Tabs never squeeze below their labels: when they don't fit, the list scrolls
+horizontally and keeps the active tab in view. In `default` variant a filled indicator
+slides under the active tab (follows its real size and position).
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `OptionTabVariant` | `"default"` | Look of all triggers in the list |
+| `stretch` | `boolean` | `false` | Full width: the tabs share it |
+| `equalWidth` | `boolean` | `variant === "default"` | Tabs of equal width (the widest label). Default — only for `default` |
+
+Also accepts the props of the underlying element / Base UI primitive.
+
+Parts: `OptionTabsContent`, `OptionTabsTrigger`
 
 ### QueryTabs
 
