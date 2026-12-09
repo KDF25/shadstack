@@ -600,6 +600,7 @@ Adapts to the width of its own container (`@container`), not the window.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `ReactNode` |  | Field label |
+| `labelHidden` | `boolean` | `false` | The label is read by screen readers but not shown: filters and toolbars |
 | `htmlFor` | `string` |  | Control id — links the label to the control |
 | `description` | `ReactNode` |  | Hint below the control |
 | `error` | `ReactNode` |  | Error text. Replaces the hint when set |
@@ -1069,7 +1070,7 @@ Group of checkboxes shown as chips or cards. Cards line up in as many columns as
 | `value` * | `V[]` |  |  |
 | `onChange` * | `(value: V[]) => void` |  |  |
 | `toggle` | `((value: V[], option: V) => V[])` | `defaultToggle` | Custom toggle logic (mutually exclusive options etc.). Default — plain toggle |
-| `appearance` | `"pill" \| "card"` | `"pill"` | `pill` — compact chips in a row; `card` — cards with icon and description in an adaptive grid |
+| `appearance` | `"pill" \| "list" \| "inline" \| "card"` | `"pill"` | - `pill` — compact chips in a row; - `card` — cards with icon and description in an adaptive grid; - `inline` — plain checkboxes with labels in a row; - `list` — plain checkboxes with labels one under another. |
 | `disabled` | `boolean` |  |  |
 | `className` | `string` |  |  |
 | `aria-invalid` | `boolean` |  |  |
@@ -1937,6 +1938,7 @@ while you render the control yourself in `render`.
 | `name` * | `TName` |  | Field path in the form values, typed from `control` |
 | `control` | `Control<TFieldValues>` |  | `control` from `useForm()`. Optional inside `<Form>` — taken from context |
 | `label` | `ReactNode` |  | Field label. For `checkbox` and `switch` it is rendered next to the control |
+| `labelHidden` | `boolean` |  | The label stays for screen readers but is not shown: filters and toolbars. `checkbox` and `switch` keep their label next to the control |
 | `description` | `ReactNode` |  | Hint below the control. Replaced by the validation error when there is one |
 | `required` | `boolean` |  | Adds an asterisk to the label. Validation itself belongs to your schema |
 | `labelAside` | `ReactNode` |  | Content to the right of the label: character counter, link |
@@ -1970,6 +1972,7 @@ any other control goes through `FormControlField`.
 | `name` * | `TName` |  | Field path in the form values, typed from `control` |
 | `control` | `Control<TFieldValues>` |  | `control` from `useForm()`. Optional inside `<Form>` — taken from context |
 | `label` | `ReactNode` |  | Field label. For `checkbox` and `switch` it is rendered next to the control |
+| `labelHidden` | `boolean` |  | The label stays for screen readers but is not shown: filters and toolbars. `checkbox` and `switch` keep their label next to the control |
 | `description` | `ReactNode` |  | Hint below the control. Replaced by the validation error when there is one |
 | `required` | `boolean` |  | Adds an asterisk to the label. Validation itself belongs to your schema |
 | `labelAside` | `ReactNode` |  | Content to the right of the label: character counter, link |
@@ -2017,7 +2020,7 @@ any other control goes through `FormControlField`.
 | `badgeVariant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning" \| "info" \| …` |  | Only for `fieldType`: multiselect. Color of the selected-value badges. Default `secondary` |
 | `badgeSize` | `"default" \| "sm" \| "lg" \| "md" \| null` |  | Only for `fieldType`: multiselect. Size of the selected-value badges |
 | `renderItem` | `((item: LocationOption) => ReactNode)` |  | Only for `fieldType`: location.  |
-| `appearance` | `"pill" \| "card"` |  | Only for `fieldType`: checkboxGroup. `pill` — compact chips in a row; `card` — cards with icon and description in an adaptive grid |
+| `appearance` | `"pill" \| "list" \| "inline" \| "card"` |  | Only for `fieldType`: checkboxGroup. - `pill` — compact chips in a row; - `card` — cards with icon and description in an adaptive grid; - `inline` — plain checkboxes with labels in a row; - `list` — plain checkboxes with labels one under another. |
 | `toggle` | `((value: string[], option: string) => string[])` |  | Only for `fieldType`: checkboxGroup. Custom toggle logic (mutually exclusive options etc.). Default — plain toggle |
 | `size` | `"default" \| "sm" \| "lg"` |  | Only for `fieldType`: rating. Star size |
 | `readOnly` | `boolean` |  | Only for `fieldType`: rating.  |

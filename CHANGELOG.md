@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org): `patch` — fixes, `minor` — new
 features without breaking changes, `major` — breaking API changes (with a migration note below).
 
+## 0.8.0
+
+- `Field` / `FormField` / `FormControlField`: `labelHidden` keeps the label for screen readers only —
+  filters and toolbars without a visible label still name their control.
+- Text fields, select and combobox triggers, date and phone fields, the editor and outline toggles use the
+  card color instead of a transparent background, so they stay solid on a page background.
+- `CheckboxGroup` appearances `inline` and `list`: plain checkboxes with labels in a row or one under
+  another.
+
 ## 0.7.0
 
 - **Breaking:** `OptionTabsList` has no `scrollable`. Tabs never squeeze below their labels in any variant:

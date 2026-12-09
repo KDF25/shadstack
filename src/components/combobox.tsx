@@ -14,7 +14,7 @@ import { type BadgeVariantProps, badgeVariants } from "../variants/badge";
 export const Combobox = ComboboxPrimitive.Root;
 
 export const comboboxFieldClassName =
-	"relative flex min-h-9 w-full items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] pointer-coarse:min-h-11 dark:bg-input/30 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 has-disabled:opacity-50";
+	"relative flex min-h-9 w-full items-center rounded-md border border-input bg-card shadow-xs transition-[color,box-shadow] pointer-coarse:min-h-11 dark:bg-input/30 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 has-disabled:opacity-50";
 
 export type ComboboxInputProps = ComboboxPrimitive.Input.Props & {
 	/** Icon at the start of the input */

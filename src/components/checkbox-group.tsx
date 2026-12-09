@@ -21,12 +21,27 @@ export type CheckboxGroupProps<V extends string = string> = {
 	onChange: (value: V[]) => void;
 	/** Custom toggle logic (mutually exclusive options etc.). Default — plain toggle */
 	toggle?: (value: V[], option: V) => V[];
-	/** `pill` — compact chips in a row; `card` — cards with icon and description in an adaptive grid */
-	appearance?: "pill" | "card";
+	/**
+	 * - `pill` — compact chips in a row;
+	 * - `card` — cards with icon and description in an adaptive grid;
+	 * - `inline` — plain checkboxes with labels in a row;
+	 * - `list` — plain checkboxes with labels one under another.
+	 */
+	appearance?: "pill" | "card" | "inline" | "list";
 	disabled?: boolean;
 	className?: string;
 	"aria-invalid"?: boolean;
 	"aria-describedby"?: string;
+};
+
+const appearanceClassName: Record<
+	NonNullable<CheckboxGroupProps["appearance"]>,
+	string
+> = {
+	pill: "flex flex-wrap gap-2",
+	card: "grid grid-cols-[repeat(auto-fill,minmax(min(12rem,100%),1fr))] gap-3",
+	inline: "flex flex-wrap gap-x-3 gap-y-2",
+	list: "flex flex-col gap-2"
 };
 
 const defaultToggle = <V extends string>(value: V[], option: V): V[] =>
@@ -50,12 +65,7 @@ export function CheckboxGroup<V extends string = string>({
 		<div
 			role="group"
 			{...aria}
-			className={cn(
-				isCard
-					? "grid grid-cols-[repeat(auto-fill,minmax(min(12rem,100%),1fr))] gap-3"
-					: "flex flex-wrap gap-2",
-				className
-			)}
+			className={cn(appearanceClassName[appearance], className)}
 		>
 			{options.map(
 				({
@@ -76,6 +86,17 @@ export function CheckboxGroup<V extends string = string>({
 							onCheckedChange={() => onChange(toggle(value, option))}
 						/>
 					);
+
+					if (appearance === "inline" || appearance === "list") {
+						return (
+							<div key={option} className="flex items-center gap-2">
+								{checkbox}
+								<Label htmlFor={id} className="cursor-pointer font-normal">
+									{label}
+								</Label>
+							</div>
+						);
+					}
 
 					if (!isCard) {
 						return (

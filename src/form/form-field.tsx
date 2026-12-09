@@ -59,6 +59,11 @@ type BaseFieldProps<
 	control?: Control<TFieldValues>;
 	/** Field label. For `checkbox` and `switch` it is rendered next to the control */
 	label?: ReactNode;
+	/**
+	 * The label stays for screen readers but is not shown: filters and toolbars.
+	 * `checkbox` and `switch` keep their label next to the control
+	 */
+	labelHidden?: boolean;
 	/** Hint below the control. Replaced by the validation error when there is one */
 	description?: ReactNode;
 	/** Adds an asterisk to the label. Validation itself belongs to your schema */
@@ -630,6 +635,7 @@ export function FormField<
 	return (
 		<Field
 			label={inlineLabel ? undefined : props.label}
+			labelHidden={props.labelHidden}
 			htmlFor={props.fieldType === "radio" ? undefined : controlId}
 			description={props.description}
 			error={error}
@@ -684,6 +690,7 @@ export function FormControlField<
 	name,
 	control,
 	label,
+	labelHidden,
 	description,
 	required,
 	labelAside,
@@ -711,6 +718,7 @@ export function FormControlField<
 	return (
 		<Field
 			label={label}
+			labelHidden={labelHidden}
 			htmlFor={controlId}
 			description={description}
 			error={error}

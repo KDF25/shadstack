@@ -182,7 +182,7 @@ export function DateSegment({ className, ...props }: DateSegmentProps) {
 }
 
 export const dateInputClassName =
-	"relative inline-flex h-9 w-full items-center overflow-hidden whitespace-nowrap rounded-md border border-input px-3 py-2 text-base shadow-xs outline-none transition-[color,box-shadow] data-focus-within:border-ring data-focus-within:ring-[3px] data-focus-within:ring-ring/50 data-invalid:border-destructive data-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:data-invalid:ring-destructive/40 pointer-coarse:h-11";
+	"relative inline-flex h-9 w-full items-center overflow-hidden whitespace-nowrap rounded-md border border-input bg-card px-3 py-2 text-base shadow-xs outline-none transition-[color,box-shadow] data-focus-within:border-ring data-focus-within:ring-[3px] data-focus-within:ring-ring/50 data-invalid:border-destructive data-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:data-invalid:ring-destructive/40 pointer-coarse:h-11";
 
 export type DateInputProps = Omit<AriaDateInputProps, "children"> & {
 	className?: string;

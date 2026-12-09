@@ -461,7 +461,7 @@ export function ChatInput({
 					placeholder={placeholder ?? messages.chatPlaceholder}
 					onChange={(event) => onChange(event.target.value)}
 					onKeyDown={handleKeyDown}
-					className="scrollbar-thin min-h-9 flex-1 resize-none rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 md:text-sm dark:bg-input/30 pointer-coarse:min-h-11"
+					className="scrollbar-thin min-h-9 flex-1 resize-none rounded-md border border-input bg-card px-3 py-2 text-base shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 md:text-sm dark:bg-input/30 pointer-coarse:min-h-11"
 				/>
 			)}
 			<ActionButton

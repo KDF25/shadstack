@@ -11,7 +11,7 @@ export const toggleVariants = cva(
 		variants: {
 			variant: {
 				default: "bg-transparent",
-				outline: "border border-input bg-transparent shadow-xs"
+				outline: "border border-input bg-card shadow-xs"
 			},
 			size: {
 				// pointer-coarse: 44px touch targets

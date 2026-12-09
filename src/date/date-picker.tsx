@@ -13,7 +13,7 @@ import { Calendar } from "./calendar";
 export type DateRangeValue = { from?: Date; to?: Date };
 
 const triggerClassName =
-	"flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border border-input bg-transparent px-3 text-start text-base shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-popup-open:border-ring md:text-sm dark:bg-input/30 pointer-coarse:h-11";
+	"flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border border-input bg-card px-3 text-start text-base shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-popup-open:border-ring md:text-sm dark:bg-input/30 pointer-coarse:h-11";
 
 /** Trigger label formatter: date-fns when a format is given, otherwise Intl in the UI locale */
 function useDateLabel(

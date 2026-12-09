@@ -36,7 +36,7 @@ export function NumberInput({
 			<NumberFieldPrimitive.Group
 				aria-invalid={ariaInvalid}
 				className={cn(
-					"flex h-9 w-full overflow-hidden rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] pointer-coarse:h-11 dark:bg-input/30",
+					"flex h-9 w-full overflow-hidden rounded-md border border-input bg-card shadow-xs transition-[color,box-shadow] pointer-coarse:h-11 dark:bg-input/30",
 					"has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50",
 					"aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
 					"data-disabled:opacity-50"

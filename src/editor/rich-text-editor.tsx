@@ -242,7 +242,7 @@ export function RichTextEditor({
 			data-slot="rich-text-editor"
 			data-disabled={disabled || undefined}
 			className={cn(
-				"flex min-h-72 w-full flex-col overflow-hidden rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] dark:bg-input/30",
+				"flex min-h-72 w-full flex-col overflow-hidden rounded-md border border-input bg-card shadow-xs transition-[color,box-shadow] dark:bg-input/30",
 				"focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
 				"has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
 				"data-disabled:cursor-not-allowed data-disabled:opacity-50",

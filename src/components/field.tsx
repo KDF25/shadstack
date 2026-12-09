@@ -18,6 +18,8 @@ export type FieldMessageLayout = "inline" | "reserved" | "none";
 export type FieldProps = Omit<ComponentProps<"div">, "children"> & {
 	/** Field label */
 	label?: ReactNode;
+	/** The label is read by screen readers but not shown: filters and toolbars */
+	labelHidden?: boolean;
 	/** Control id — links the label to the control */
 	htmlFor?: string;
 	/** Hint below the control */
@@ -69,6 +71,7 @@ const controlColumnClassName: Record<FieldOrientation, string> = {
  */
 export function Field({
 	label,
+	labelHidden = false,
 	htmlFor,
 	description,
 	error,
@@ -82,7 +85,8 @@ export function Field({
 	...props
 }: FieldProps) {
 	const message = messageLayout === "none" ? undefined : (error ?? description);
-	const hasLabelRow = Boolean(label || labelAside);
+	const visibleLabel = labelHidden ? undefined : label;
+	const hasLabelRow = Boolean(visibleLabel || labelAside);
 
 	return (
 		<div
@@ -100,6 +104,11 @@ export function Field({
 				data-invalid={error ? true : undefined}
 				className={cn("group/field", orientationClassName[orientation])}
 			>
+				{labelHidden && label ? (
+					<Label htmlFor={htmlFor} className="sr-only">
+						{label}
+					</Label>
+				) : null}
 				{hasLabelRow ? (
 					<div
 						className={cn(
@@ -107,7 +116,7 @@ export function Field({
 							labelColumnClassName[orientation]
 						)}
 					>
-						{label ? (
+						{visibleLabel ? (
 							<Label
 								htmlFor={htmlFor}
 								className="group-data-[invalid=true]/field:text-destructive"
@@ -130,7 +139,7 @@ export function Field({
 				<div
 					className={cn(
 						"flex min-w-0 flex-col gap-2",
-						!label && !labelAside && controlColumnClassName[orientation]
+						!visibleLabel && !labelAside && controlColumnClassName[orientation]
 					)}
 				>
 					{children}
